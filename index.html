@@ -188,33 +188,51 @@ const RZ={"200102":[1.47,"привод пов. SP280"],"200103":[1.62,"прив�
  "209103":[0.51,"ответная п/о верт. 13 мм (Рехау)"],"210103":[0.55,"ответная п/о гориз. 13 мм (Рехау)"],"211103":[0.15,"ответная планка 13 мм (Рехау)"]};
 // Данные фурнитуры REZE по умолчанию. Редактируются в разделе разработчика и хранятся в RZD.
 const RZ_DEF_RATE=98;
+// MACO MULTI-MATIC (каталог maco.eu): артикулы и диапазоны размеров створки. Цены впишите сами в прайсе
+const MZ={"201730":"MACO привод п/о фикс. 430","201732":"MACO привод п/о фикс. 660","201733":"MACO привод п/о фикс. 840","201734":"MACO привод п/о фикс. 1090","201735":"MACO привод п/о фикс. 1340","201739":"MACO привод п/о фикс. 1590","207301":"MACO привод п/о фикс. 1700","201740":"MACO привод п/о фикс. 1950","201741":"MACO привод п/о фикс. 2200","201742":"MACO привод п/о фикс. 2450",
+ "222201":"MACO угловой переключатель стандартный","209610":"MACO угловой переключатель для поворотного окна","211694":"MACO ножницы 400","211695":"MACO ножницы 600","211696":"MACO ножницы 800","211904":"MACO ножницы 800 с цапфой","211905":"MACO ножницы 1050","211906":"MACO ножницы 1300",
+ "52480":"MACO верхняя петля на раме ПВХ","52486":"MACO уголок ножниц 12/20-13","52487":"MACO уголок ножниц 12/20-9","52478":"MACO нижняя петля на створке ПВХ","52483":"MACO нижняя петля на раме ПВХ",
+ "201751":"MACO средний запор 1280","201752":"MACO средний запор 1500","201753":"MACO средний запор 1500 удлиняемый","201840":"MACO средний запор 1280 удлиняемый","201754":"MACO средний запор 2200","110261":"MACO фрамужные ножницы 190",
+ "202873":"MACO штульповый механизм 660","221901":"MACO штульповый механизм 840","221902":"MACO штульповый механизм 1090","221903":"MACO штульповый механизм 1340","221906":"MACO штульповый механизм 1590","207242":"MACO штульповый механизм 1700","221907":"MACO штульповый механизм 1950","221908":"MACO штульповый механизм 2200","221909":"MACO штульповый механизм 2450"};
+for(const k in MZ)if(!RZ[k])RZ[k]=[null,MZ[k]];
+// Марки фурнитуры: p = приставка комплектов. Новую марку добавлять сюда и в KIT_NAMES/KITS_DEF
+const FB={rz:{n:"REZE",p:""},mc:{n:"MACO",p:"m_"}};
 const RANGES_DEF={TT:[[500,660,"201121"],[661,1160,"201122"],[1161,1400,"201123"],[1401,1660,"201124"],[1661,2160,"201125"],[2161,2400,"201126"]],
  TU:[[280,400,"200102"],[401,600,"200103"],[601,800,"200104"],[801,1000,"200105"],[1001,1200,"200106"],[1201,1400,"200107"],[1401,1600,"200108"],[1601,1800,"200109"],[1801,2000,"200110"],[2001,2200,"200111"]],
  MK:[[370,440,"204100"],[441,650,"204101"],[651,750,"204111"],[751,900,"204102"],[901,1650,"204103"]],
  OK:[[0,800,"205106"],[801,1200,"205112"],[1201,1500,"205116"],[1501,1700,"205114"],[1701,2200,"205115"]],
  CSP:[[500,660,"202101"],[661,1160,"202102"],[1161,1660,"202104"],[1661,2160,"202105"],[2161,2400,"202106"]]};
-const RANGE_NAMES={TT:"Приводы поворотно-откидные",TU:"Приводы поворотные",MK:"Ножницы",OK:"Средние запоры",CSP:"Приводы штульп"};
+RANGES_DEF.M_TT=[[360,430,"201730"],[431,660,"201732"],[661,840,"201733"],[841,1090,"201734"],[1091,1340,"201735"],[1341,1590,"201739"],[1591,1700,"207301"],[1701,1950,"201740"],[1951,2200,"201741"],[2201,2450,"201742"]];
+RANGES_DEF.M_MK=[[320,400,"211694"],[401,600,"211695"],[601,800,"211696"],[801,1050,"211905"],[1051,1300,"211906"]];
+RANGES_DEF.M_OK=[[801,1280,"201751"],[1281,1500,"201752"],[1501,1700,"201753"],[1701,2200,"201754"]];
+RANGES_DEF.M_SH=[[431,660,"202873"],[661,840,"221901"],[841,1090,"221902"],[1091,1340,"221903"],[1341,1590,"221906"],[1591,1700,"207242"],[1701,1950,"221907"],[1951,2200,"221908"],[2201,2450,"221909"]];
+const RANGE_NAMES={TT:"Приводы поворотно-откидные",TU:"Приводы поворотные",MK:"Ножницы",OK:"Средние запоры",CSP:"Приводы штульп",M_TT:"MACO: приводы по высоте створки",M_MK:"MACO: ножницы по ширине створки",M_OK:"MACO: средние запоры по высоте",M_SH:"MACO: штульповые механизмы"};
 // строка комплекта: a артикул (паз 13), a9 для паза 9, ar для REHAU, q шт, r диапазон вместо артикула, by h/w, c условие вида h<=660
 const HINGES_DEF=[{a:"207119",a9:"207118"},{a:"207201"},{a:"208101"},{a:"208201"}];
 const KITS_DEF={
  tt:[{r:"TT",by:"h"},{a:"201301",c:"h<=660"},{r:"MK",by:"w"},{a:"205121",c:"w>1150"},{a:"203103",c:"w>1150"},{a:"203108"},...HINGES_DEF,{a:"209101",a9:"209501",ar:"209103"},{a:"210101",a9:"210501",ar:"210103"},{a:"206104"},{a:"221101"},{a:"220101"},{r:"OK",by:"h"}],
  turn:[{r:"TU",by:"h"},{a:"203108",q:2},...HINGES_DEF,{a:"206102"},{a:"206103"},{a:"203103",q:2},{a:"211101",a9:"211501",ar:"211103",q:2},{a:"221101"},{a:"220101"},{r:"OK",by:"h"}],
  tilt:[{r:"TU",by:"w"},{a:"204161",q:2},{a:"203108",q:2},{a:"221103",q:2},{a:"208201",q:2},{a:"211101",a9:"211501",ar:"211103",q:2},{a:"220101"}],
- wpas:[{r:"CSP",by:"h"},{a:"202141"},{a:"202142"},{a:"211901"},...HINGES_DEF]};
-const KIT_NAMES={tt:"Поворотно-откидная створка",turn:"Поворотная створка",tilt:"Откидная створка (фрамуга)",wpas:"Пассивная створка штульпового окна"};
+ wpas:[{r:"CSP",by:"h"},{a:"202141"},{a:"202142"},{a:"211901"},...HINGES_DEF],
+ m_tt:[{r:"M_TT",by:"h"},{a:"222201",q:2},{r:"M_MK",by:"w"},{a:"52480"},{a:"52486",a9:"52487"},{a:"52478"},{a:"52483"},{r:"M_OK",by:"h",c:"h>800"}],
+ m_turn:[{r:"M_TT",by:"h"},{a:"209610",q:2},{r:"M_MK",by:"w"},{a:"52480"},{a:"52486",a9:"52487"},{a:"52478"},{a:"52483"},{r:"M_OK",by:"h",c:"h>800"}],
+ m_tilt:[{r:"M_TT",by:"w"},{a:"222201",q:2},{a:"110261",q:2},{a:"52478",q:2},{a:"52483",q:2}],
+ m_wpas:[{r:"M_SH",by:"h"},{r:"M_MK",by:"w"},{a:"52480"},{a:"52486",a9:"52487"},{a:"52478"},{a:"52483"}]};
+const KIT_NAMES={tt:"Поворотно-откидная створка",turn:"Поворотная створка",tilt:"Откидная створка (фрамуга)",wpas:"Пассивная створка штульпового окна",m_tt:"MACO: поворотно-откидная створка",m_turn:"MACO: поворотная створка",m_tilt:"MACO: откидная створка (фрамуга)",m_wpas:"MACO: пассивная створка штульпового окна"};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function rzDefault(){const items={};for(const k in RZ)items[k]={p:RZ[k][0],n:RZ[k][1],cur:"EUR"};return{rate:RZ_DEF_RATE,items,kits:clone(KITS_DEF),ranges:clone(RANGES_DEF),at:0,src:"исходный прайс"}}
 function rzFix(o){const d=rzDefault();if(!o||typeof o!="object")return d;const items={};
  for(const k in (o.items&&typeof o.items=="object"?o.items:d.items)){const x=(o.items||d.items)[k];if(x&&typeof x=="object")items[String(k).slice(0,20)]={p:x.p==null||x.p===""||!isFinite(+x.p)?null:+x.p,n:String(x.n||"").slice(0,200),cur:x.cur=="RUB"?"RUB":"EUR"}}
  const kits={};for(const k in KIT_NAMES)kits[k]=Array.isArray(o.kits&&o.kits[k])?o.kits[k].filter(r=>r&&typeof r=="object"):d.kits[k];
  const ranges={};for(const k in RANGES_DEF)ranges[k]=Array.isArray(o.ranges&&o.ranges[k])?o.ranges[k].filter(Array.isArray).map(r=>[+r[0]||0,+r[1]||0,String(r[2]||"").slice(0,20)]):d.ranges[k];
+ for(const k in d.items)if(!items[k])items[k]=d.items[k];
  return{rate:+o.rate>0?+o.rate:d.rate,items,kits,ranges,at:+o.at||0,src:String(o.src||"").slice(0,120)}}
 const rzPrice=art=>{const it=RZD.items[art];if(!it||it.p==null)return null;const v=+it.p;if(!isFinite(v))return null;return it.cur=="RUB"?v:v*RZD.rate};
 const condOk=(c,w,h)=>{if(!c)return true;const m=/^([hw])(<=|>=|<|>)(\d+)$/.exec(String(c).replace(/\s/g,""));if(!m)return true;const v=m[1]=="h"?h:w,n=+m[3];return m[2]=="<="?v<=n:m[2]==">="?v>=n:m[2]=="<"?v<n:v>n};
-function reze(k,sw,sh,axis,sys){const it=[],warn=[],arts=[];let rub0=0;
+function reze(k,sw,sh,axis,sys,fb){const it=[],warn=[],arts=[];let rub0=0;
  const a=(art,q=1)=>{const x=RZD.items[art],p=rzPrice(art);arts.push({art,q});it.push(`${x?x.n:""} ${art}${q>1?" ×"+q:""}${p!=null?" — "+rub(p*q):""}`.trim());if(p!=null)rub0+=p*q;else warn.push(x?`нет цены в прайсе: ${art}`:`артикула нет в прайсе: ${art}`)};
  const LOCK=[[1600,1800,"замок многозапорный 35/92, до 1800 мм"],[1801,2000,"замок многозапорный 35/92, до 2000 мм"],[2001,2400,"замок многозапорный 35/92, до 2400 мм"]];
- const kit=RZD.kits[k];
+ const kit=RZD.kits[((FB[fb]||FB.rz).p)+k];
  if(kit){for(const row of kit){if(!condOk(row.c,sw,sh))continue;const q=Math.max(1,parseInt(row.q)||1);
    if(row.r){const v=row.by=="w"?sw:sh,r=pick(v,RZD.ranges[row.r]||[]);if(r)a(r[2],q);else warn.push(`${row.by=="w"?"Ширина":"Высота"}: ${Math.round(v)} мм вне диапазона «${RANGE_NAMES[row.r]||row.r}»`)}
    else{const art=axis==9&&row.a9?row.a9:String(sys).startsWith("rehau")&&row.ar?row.ar:row.a;if(art)a(art,q)}}}
@@ -245,7 +263,7 @@ let RZD=rzFix(load("okna-reze",null));
 
 const sec=(t,side="l",w=0)=>({t,side,w,hb:0,tb:"fix"});
 const MAXS=6,secXs=(W,n,secs)=>{let fs=0,free=0;for(let i=0;i<n;i++){if(i<n-1&&secs[i].w>0)fs+=+secs[i].w;else free++}const auto=(W-fs)/Math.max(free,1),xs=[0];for(let i=0;i<n;i++)xs.push(xs[i]+(i<n-1&&secs[i].w>0?+secs[i].w:auto));xs[n]=W;return xs};
-const D0={kind:"window",W:1400,H:1400,qty:1,gl:"g2",n:2,secs:[sec("fix"),sec("tt","r"),sec("fix"),sec("tt","r")],T:0,Tt:"fix",dk:"entry",leaves:1,act:"r",side:"l",open:"out",thr:"alu",DT:0,P:0,aw:0,bW:1200,bH:1400,bSide:"r",HL:1400,HR:1000,dL:0,dR:0,gt:32,lam:"none",cOut:"Золотой дуб",cIn:"Золотой дуб"};
+const D0={kind:"window",W:1400,H:1400,qty:1,gl:"g2",n:2,secs:[sec("fix"),sec("tt","r"),sec("fix"),sec("tt","r")],T:0,Tt:"fix",dk:"entry",leaves:1,act:"r",side:"l",open:"out",thr:"alu",DT:0,P:0,aw:0,bW:1200,bH:1400,bSide:"r",HL:1400,HR:1000,dL:0,dR:0,gt:32,fb:"rz",lam:"none",cOut:"Золотой дуб",cIn:"Золотой дуб"};
 function norm(w){const o={...D0,...w,secs:[...(w&&w.secs||[])]};while(o.secs.length<MAXS)o.secs.push(sec("fix"));o.secs=o.secs.slice(0,MAXS).map(s=>({...sec("fix"),...s}));if(!cfg[o.sys])o.sys=cur;return o}
 const PRESETS=[
  ["Глухое окно",{kind:"window",W:800,H:1200,n:1,secs:[sec("fix")]}],
@@ -299,7 +317,7 @@ function build0(win){
   if(pan>0){const ih=sh-L.glassDed,ph=pan-L.glassDed/2-c.impostFace/2,gh=ih-ph-c.impostFace;fill(lab,gw,gh,"g");fill(lab,gw,ph,"s");
    const iw=sw-2*L.face;add("impost",iw+c.impostAdd,1,"90/90",`импост в створке ${lab}`);P.bars.push({x:sx+L.face,y:sy+sh-pan-c.impostFace/2,w:iw,h:c.impostFace,inner:1});P.panels.push({x:sx+L.face,y:sy+sh-pan+c.impostFace/2,w:iw,h:pan-c.impostFace/2-L.face})}
   else fill(lab,gw,sh-L.glassDed,"g");
-  const fc=fit.k=="door"?c.fDoor:fit.k=="pas"?c.fShtulp:reze(fit.k,sw,sh,c.axis,win.sys).rub+(fit.k=="wpas"?0:c.handle);
+  const fc=fit.k=="door"?c.fDoor:fit.k=="pas"?c.fShtulp:reze(fit.k,sw,sh,c.axis,win.sys,win.fb).rub+(fit.k=="wpas"?0:c.handle);
   fits.push({lab,sw:Math.round(sw),sh:Math.round(sh),...fit,cost:fc});P.sash.push({x:sx,y:sy,w:sw,h:sh,t,side,open,face:L.face,handle})}
  const WL={face:c.sashFace,glassDed:c.sashGlass,p:"sash"},ov=c.overlap;
  const wfit=t=>({k:t,d:`${TYPES[t].toLowerCase()}`});
@@ -400,7 +418,7 @@ function secHtml(){const Wn=S.kind=="balcony"?S.bW:S.W,Hn=S.kind=="balcony"?S.bH
  return`<p class="note" style="margin:10px 0 0">Импосты на чертеже можно двигать мышью или пальцем.</p><div class="acts">${S.kind=="window"?(S.T>0?b("delT",0,"Убрать импост фрамуги","del"):b("addT",0,"＋ Импост фрамуги сверху")):""}${S.n>1?b("eq",0,"Вертикальные импосты поровну"):""}</div>`+Array.from({length:S.n},(_,i)=>{const s=S.secs[i],T=Object.entries(TYPES);return`<div class="grp"><b>Секция ${i+1}</b> <span class="note">${Math.round(xs[i+1]-xs[i])} мм</span><div class="row2"><div><label for="t${i}">Открывание${s.hb>0?" (верх)":""}</label><select id="t${i}" data-i="${i}" data-k="t">${T.map(([v,x])=>opt(v,x,s.t)).join("")}</select></div><div><label for="s${i}">Петли</label><select id="s${i}" data-i="${i}" data-k="side">${opt("l","Слева (ручка справа)",s.side)}${opt("r","Справа (ручка слева)",s.side)}</select></div></div>${S.n>1&&i<S.n-1?`<label for="w${i}">Ширина секции, мм (пусто — поровну)</label><input id="w${i}" type="number" min="0" data-i="${i}" data-k="w" value="${s.w||""}" placeholder="${Math.round(xs[i+1]-xs[i])}">`:""}${s.hb>0?`<div class="row2"><div><label for="hb${i}">Гориз. импост: высота от низа рамы, мм</label><input id="hb${i}" type="number" min="0" data-i="${i}" data-k="hb" value="${s.hb}"></div><div><label for="tb${i}">Открывание (низ)</label><select id="tb${i}" data-i="${i}" data-k="tb">${T.map(([v,x])=>opt(v,x,s.tb||"fix")).join("")}</select></div></div>`:""}<div class="acts">${S.n<mx?b("splitV",i,"＋ Вертикальный импост (разделить)"):""}${i<S.n-1?b("mergeV",i,"Убрать импост справа","del"):""}${s.hb>0?b("delH",i,"Убрать гориз. импост","del"):b("addH",i,"＋ Горизонтальный импост")}</div></div>`}).join("")}
 function renderForm(){const K=S.kind;let h=`<h2>Изделие</h2>${sel("kind","Тип изделия",[["window","Окно"],["door","Дверь"],["balcony","Балконный блок"],["shape","Фигурное окно (глухое)"]])}
 <div class="row2">${num("W",K=="balcony"?"Ширина двери, мм":K=="shape"?"Ширина низа, мм":"Ширина, мм",300)}${K=="shape"?"":num("H",K=="balcony"?"Высота двери, мм":"Высота, мм",300)}</div>
-<div class="row3">${sel("gl","Заполнение",[["g1","Стеклопакет 1-камерный"],["g2","Стеклопакет 2-камерный"],["sand","Сэндвич-панель"]])}<div><label for="f_gt">Толщина, мм</label><select id="f_gt" data-f="gt">${[24,32,40].map(v=>{const c=cfg[cur],ok=v>=c.fMin&&v<=c.fMax;return`<option value="${v}"${String(S.gt)==String(v)?" selected":""}${ok?"":" disabled"}>${v} мм${ok?"":" — не входит в профиль"}</option>`}).join("")}</select></div>${num("qty","Количество, шт",1)}</div><div class="row3">${sel("lam","Ламинация",[["none","Без ламинации"],["out","Наружная"],["in","Внутренняя"],["both","Двухсторонняя"]])}${S.lam=="out"||S.lam=="both"?sel("cOut","Цвет снаружи",LAMC.map(x=>[x,x])):""}${S.lam=="in"||S.lam=="both"?sel("cIn","Цвет внутри",LAMC.map(x=>[x,x])):""}</div>`;
+<div class="row3">${sel("gl","Заполнение",[["g1","Стеклопакет 1-камерный"],["g2","Стеклопакет 2-камерный"],["sand","Сэндвич-панель"]])}<div><label for="f_gt">Толщина, мм</label><select id="f_gt" data-f="gt">${[24,32,40].map(v=>{const c=cfg[cur],ok=v>=c.fMin&&v<=c.fMax;return`<option value="${v}"${String(S.gt)==String(v)?" selected":""}${ok?"":" disabled"}>${v} мм${ok?"":" — не входит в профиль"}</option>`}).join("")}</select></div>${num("qty","Количество, шт",1)}</div><div class="row3">${sel("fb","Фурнитура",Object.keys(FB).map(k=>[k,FB[k].n]))}${sel("lam","Ламинация",[["none","Без ламинации"],["out","Наружная"],["in","Внутренняя"],["both","Двухсторонняя"]])}${S.lam=="out"||S.lam=="both"?sel("cOut","Цвет снаружи",LAMC.map(x=>[x,x])):""}${S.lam=="in"||S.lam=="both"?sel("cIn","Цвет внутри",LAMC.map(x=>[x,x])):""}</div>`;
  if(K=="window")h+=`<div class="grp"><b>Окно</b><div class="row3">${sel("n","Секций",[[1,1],[2,2],[3,3],[4,4],[5,5],[6,6]])}${num("T","Фрамуга, мм (0 нет)")}${sel("Tt","Фрамуга",[["fix","Глухая"],["tilt","Откидная"]])}</div></div>`+secHtml();
  if(K=="door")h+=`<div class="grp"><b>Дверь</b><div class="row2">${sel("dk","Вид",[["entry","Входная (дверной профиль)"],["balcony","Балконная (оконный профиль)"]])}${sel("leaves","Створок",[[1,"Одна"],[2,"Две, штульповая"]])}</div>
 <div class="row2">${S.leaves==1?sel("side","Петли",[["l","Слева (ручка справа)"],["r","Справа (ручка слева)"]]):sel("act","Активная створка",[["l","Левая"],["r","Правая"]])}${sel("open","Открывание",[["in","Внутрь"],["out","Наружу"]])}</div>
@@ -414,13 +432,13 @@ function renderForm(){const K=S.kind;let h=`<h2>Изделие</h2>${sel("kind",
 
 const GLN=w=>(w.gl=="sand"?"Сэндвич-панель":w.gl=="g1"?"Стеклопакет 1-камерный":"Стеклопакет 2-камерный")+" "+(+w.gt||32)+" мм";
 const LAMT=w=>({out:", ламинация снаружи: "+w.cOut,in:", ламинация внутри: "+w.cIn,both:", ламинация снаружи: "+w.cOut+", внутри: "+w.cIn})[w.lam]||"";
-const PNAME=w=>PNAME1(w)+LAMT(w);const PNAME1=w=>w.kind=="shape"?"Фигурное окно (глухое)":w.kind=="window"?`Окно ${w.n} ств.`+(w.T?" + фрамуга":""):w.kind=="door"?(w.dk=="entry"?"Дверь входная":"Дверь балконная")+(w.leaves==2?" штульповая":"")+(w.DT?" + фрамуга":""):`Балконный блок, окно ${w.n} ств.`;
+const PNAME=w=>PNAME1(w)+LAMT(w)+(w.kind!="shape"?", фурнитура "+(FB[w.fb]||FB.rz).n:"");const PNAME1=w=>w.kind=="shape"?"Фигурное окно (глухое)":w.kind=="window"?`Окно ${w.n} ств.`+(w.T?" + фрамуга":""):w.kind=="door"?(w.dk=="entry"?"Дверь входная":"Дверь балконная")+(w.leaves==2?" штульповая":"")+(w.DT?" + фрамуга":""):`Балконный блок, окно ${w.n} ств.`;
 const SIZE=w=>w.kind=="shape"?`${w.W} × ${Math.max(w.HL,w.HR)}`:w.kind=="balcony"?`${w.W+w.bW} × ${Math.max(w.H,w.bH)}`:`${w.W} × ${w.H}`;
 
 function tables(win,r){
  $("tCut").innerHTML=`<thead><tr><th>Профиль</th><th class="n">Длина</th><th class="n">Шт</th><th class="n">Угол</th></tr></thead><tbody>${r.cuts.map(x=>`<tr><td>${PN[x.p]}<div class="note">${esc(x.note)}</div></td><td class="n">${x.len}</td><td class="n">${x.q*win.qty}</td><td class="n">${x.ang}</td></tr>`).join("")}</tbody>`;
  $("tGlass").innerHTML=`<thead><tr><th>Заполнение</th><th class="n">Ш × В, мм</th><th class="n">м²</th></tr></thead><tbody>${r.glass.map(g=>`<tr><td>${g.kind=="s"?"Сэндвич":"Стеклопакет"} ${esc(g.lab)}</td><td class="n">${g.w} × ${g.h}</td><td class="n">${(g.w*g.h/1e6).toFixed(2)}</td></tr>`).join("")}</tbody>`;
- $("tFit").innerHTML=r.fits.length?`<thead><tr><th>Фурнитура</th><th class="n">Створка Ш × В</th></tr></thead><tbody>${r.fits.map(f=>`<tr><td>${esc(f.lab)}: ${f.d}${(()=>{const z=reze(f.k,f.sw,f.sh,r.c.axis,win.sys);return`<div class="note">REZE: ${z.it.map(esc).join("; ")}${z.rub?` · <b>итого ${rub(f.cost)}</b>${["tt","turn","tilt"].includes(f.k)?" с ручкой":""}`:""}</div>`+(z.warn.length?`<div class="note" style="color:var(--warn)">${esc(z.warn.join("; "))}</div>`:"")})()}</td><td class="n">${f.sw} × ${f.sh}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="note">Открывающихся створок нет</td></tr></tbody>`;
+ $("tFit").innerHTML=r.fits.length?`<thead><tr><th>Фурнитура</th><th class="n">Створка Ш × В</th></tr></thead><tbody>${r.fits.map(f=>`<tr><td>${esc(f.lab)}: ${f.d}${(()=>{const z=reze(f.k,f.sw,f.sh,r.c.axis,win.sys,win.fb);return`<div class="note">${(FB[win.fb]||FB.rz).n}: ${z.it.map(esc).join("; ")}${z.rub?` · <b>итого ${rub(f.cost)}</b>${["tt","turn","tilt"].includes(f.k)?" с ручкой":""}`:""}</div>`+(z.warn.length?`<div class="note" style="color:var(--warn)">${esc(z.warn.join("; "))}</div>`:"")})()}</td><td class="n">${f.sw} × ${f.sh}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="note">Открывающихся створок нет</td></tr></tbody>`;
  $("tCost").innerHTML=`<thead><tr><th>Позиция</th><th class="n">Кол-во</th><th class="n">Сумма</th></tr></thead><tbody>${r.lines.map(l=>`<tr><td>${l[0]}</td><td class="n">${l[2]=="компл"?l[1]:l[1].toFixed(2)} ${l[2]}</td><td class="n">${rub(l[4])}</td></tr>`).join("")}<tr><td>Наценка ${r.c.markup}%</td><td></td><td class="n">${rub(r.price-r.base)}</td></tr></tbody><tfoot><tr><td>За 1 шт</td><td></td><td class="n">${rub(r.price)}</td></tr>${win.qty>1?`<tr><td>За ${win.qty} шт</td><td></td><td class="n">${rub(r.price*win.qty)}</td></tr>`:""}</tfoot>`;
  $("sum").textContent=rub(r.price*win.qty);$("sumNote").textContent=`себестоимость ${rub(r.base*win.qty)}`+(win.qty>1?` · ${win.qty} шт`:"");
  const e=r.err.length;$("cap").textContent=e?r.err.join(", "):`${r.c.name} · ${PNAME(win)} · вид изнутри`;$("cap").style.color=e?"var(--warn)":""}
@@ -540,8 +558,8 @@ function actDoc(){const sp=specTable(),no=esc(META.no||"____"),ln=`<div style="b
 ${sign("Сдал (Исполнитель)","Принял (Заказчик)")}</body></html>`}
 function shopDoc(){const items=order.map((w,i)=>{const r=build(w);const cuts=r.cuts.map(x=>`<tr><td>${PN[x.p]}</td><td class="n">${x.len}</td><td class="n">${x.q*w.qty}</td><td class="n">${x.ang}</td><td class="mut">${esc(x.note)}</td></tr>`).join("");
   const gl=r.glass.map(g=>`<tr><td>${g.kind=="s"?"Сэндвич "+(+w.gt||32)+" мм":GLN(w)} ${esc(g.lab)}</td><td class="n">${g.w} × ${g.h}</td><td class="n">${w.qty}</td></tr>`).join("");
-  const ft=r.fits.map(f=>{const z=reze(f.k,f.sw,f.sh,r.c.axis,w.sys);return`<tr><td>${esc(f.lab)}: ${f.d}, створка ${f.sw} × ${f.sh}</td><td>${z.it.map(esc).join("; ")}${z.warn.length?`<br><b style="color:#b42318">${esc(z.warn.join("; "))}</b>`:""}</td></tr>`}).join("");
-  return`<div class="item" style="display:block"><h2 style="margin-top:0">Изделие ${i+1}: ${PNAME(w)}, ${SIZE(w)} мм, ${w.qty} шт · ${esc(r.c.name)}</h2>${pic(w,r)}<table><tr><th>Профиль</th><th class="n">Длина, мм</th><th class="n">Шт</th><th class="n">Угол</th><th>Примечание</th></tr>${cuts}</table><table><tr><th>Заполнение</th><th class="n">Ш × В, мм</th><th class="n">Шт</th></tr>${gl}</table>${ft?`<table><tr><th>Створка</th><th>Фурнитура REZE</th></tr>${ft}</table>`:""}</div>`}).join("");
+  const ft=r.fits.map(f=>{const z=reze(f.k,f.sw,f.sh,r.c.axis,w.sys,w.fb);return`<tr><td>${esc(f.lab)}: ${f.d}, створка ${f.sw} × ${f.sh}</td><td>${z.it.map(esc).join("; ")}${z.warn.length?`<br><b style="color:#b42318">${esc(z.warn.join("; "))}</b>`:""}</td></tr>`}).join("");
+  return`<div class="item" style="display:block"><h2 style="margin-top:0">Изделие ${i+1}: ${PNAME(w)}, ${SIZE(w)} мм, ${w.qty} шт · ${esc(r.c.name)}</h2>${pic(w,r)}<table><tr><th>Профиль</th><th class="n">Длина, мм</th><th class="n">Шт</th><th class="n">Угол</th><th>Примечание</th></tr>${cuts}</table><table><tr><th>Заполнение</th><th class="n">Ш × В, мм</th><th class="n">Шт</th></tr>${gl}</table>${ft?`<table><tr><th>Створка</th><th>Фурнитура</th></tr>${ft}</table>`:""}</div>`}).join("");
  const bins=computeBins().map(o=>`<h2>${esc(cfg[o.sys].name)} · ${o.n||PN[o.p]}: ${o.bars.length} хлыст. по ${o.L} мм, отход ${o.waste.toFixed(1)}%</h2>${o.bars.map((b,j)=>`<div class="bar">Хлыст ${j+1}: ${b.pcs.map(p=>p.len+" (изд."+p.lab+")").join(" + ")} — остаток ${Math.max(0,Math.round(o.L-b.used))} мм${b.over?" ⚠ длиннее хлыста":""}</div>`).join("")}`).join("");
  return head(`Цех ${META.no||""}`)+`<h1>Задание в цех</h1>${metaLine()}${items}<h2 style="font-size:20px;border-top:2px solid #111;padding-top:12px">Раскрой по хлыстам</h2>${bins}</body></html>`}
 const fname=(a)=>(a.replace(/[^0-9A-Za-zА-Яа-яЁё _.-]/g," ").replace(/\s+/g," ").trim()||"zakaz")+".html";
@@ -555,7 +573,7 @@ function buyDoc(inst){const M=new Map(),add=(g,key,o,q,sum)=>{const k=g+"|"+key;
  order.forEach(w=>{const r=build(w),c=r.c,Q=w.qty;
   r.lines.forEach(l=>{if(l[0]=="Фурнитура")return;add("mat",w.sys+"|"+l[0],{sys:w.sys,n:l[0],u:l[2],pr:l[3]},l[1]*Q,l[4]*Q)});
   r.glass.forEach(g=>add("gl",g.kind+w.gl+w.gt+g.w+"x"+g.h,{n:g.kind=="s"?"Сэндвич-панель "+(+w.gt||32)+" мм":GLN(w),sz:g.w+" × "+g.h,m2:(g.a||g.w*g.h)/1e6},Q));
-  r.fits.forEach(f=>{const z=reze(f.k,f.sw,f.sh,c.axis,w.sys);z.warn.forEach(x=>warn.add(x));
+  r.fits.forEach(f=>{const z=reze(f.k,f.sw,f.sh,c.axis,w.sys,w.fb);z.warn.forEach(x=>warn.add(x));
    if(z.arts.length)z.arts.forEach(x=>{const it=RZD.items[x.art],p=rzPrice(x.art);add("fit",x.art,{art:x.art,n:it?it.n:"",pr:p},x.q*Q,(p||0)*x.q*Q)});else z.it.forEach(s=>add("fit","t"+s,{art:"",n:s,pr:null},Q));
    if(["tt","turn","tilt"].includes(f.k))add("fit","handle",{art:"",n:"Ручка оконная",pr:c.handle},Q,c.handle*Q);
    const door=f.k=="door"||f.k=="pas",n=door?c.scrDoor:c.scrFit;add("hw","sf"+(door?"d":"w"),{n:`Саморезы для фурнитуры (${door?"дверные":"оконные"} створки)`,nt:`${n} шт на створку`,pr:c.pScrew},n*Q,n*Q*c.pScrew)});
