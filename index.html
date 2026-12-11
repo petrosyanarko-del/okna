@@ -595,7 +595,7 @@ const onF=e=>{const t=e.target;if(t.dataset.f){const k=t.dataset.f;S[k]=t.type==
  else if(t.dataset.i!=null){const i=+t.dataset.i,k=t.dataset.k;S.secs[i][k]=k=="w"||k=="hb"?Math.min(Math.max(+t.value||0,0),20000):t.value;updateSoon()}};
 $("f").addEventListener("input",onF);$("f").addEventListener("change",onF);$("f").addEventListener("submit",e=>e.preventDefault());
 $("f").addEventListener("click",e=>{const b=e.target.closest("[data-addhi],[data-addvi],[data-clrimp]");if(!b)return;
- if(b.dataset.addhi){const a=hisArr(S).sort((x,y)=>x-y),top=(+S.H||2100)-(+S.DT||0)-(+S.thr=="alu"?20:0);a.push(a.length?gapMid(a,0,top):Math.min(900,Math.round(top/2/10)*10));S.his=a.sort((x,y)=>x-y).join(" ")}
+ if(b.dataset.addhi){const a=hisArr(S).sort((x,y)=>x-y),top=(+S.H||2100)-(+S.DT||0)-(S.thr=="alu"?20:0);a.push(a.length?gapMid(a,0,top):Math.min(900,Math.round(top/2/10)*10));S.his=a.sort((x,y)=>x-y).join(" ")}
  else if(b.dataset.addvi)S.vi=(+S.vi||0)+1;else{S.his="";S.vi=0;S.hi1=S.hi2=S.hi3=S.hi4=0}
  renderForm();update()});
 $("cat").onclick=e=>{const b=e.target.closest("button[data-p]");if(!b)return;presetIdx=+b.dataset.p;S=norm({sys:cur,qty:S.qty,gl:S.gl,fb:S.fb,...JSON.parse(JSON.stringify(PRESETS[presetIdx][1]))});[...$("cat").children].forEach((x,i)=>x.setAttribute("aria-pressed",i==presetIdx));EDIT=null;renderForm();update();document.querySelectorAll(".mn[open]").forEach(d=>d.open=false)};
