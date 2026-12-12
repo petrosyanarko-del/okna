@@ -1,0 +1,38 @@
+<dialog id="library" aria-labelledby="libTitle">
+<style>
+#library{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:min(940px,94vw);max-height:90dvh;padding:0;overscroll-behavior:contain}
+#library::backdrop{background:#041731aa}
+#library header{display:flex;justify-content:space-between;align-items:center;background:var(--bg);position:sticky;top:0;padding:14px 18px;z-index:2;border-bottom:1px solid var(--line)}
+#library h2,#library h3{margin:0}
+#library .libBody{padding:18px}
+#library .libGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:10px;margin:12px 0}
+#library label,#library input,#library select{min-width:0;width:100%;margin:0}
+#library select,#library input{margin-top:5px;font-size:16px}
+#library output,#library article{display:block;background:var(--pane);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+#library a{color:var(--acc)}
+#library output{white-space:pre-line}
+#library button{white-space:normal}
+#library [data-block]{color:var(--warn)}
+</style>
+<header><h2 id="libTitle">Каталог систем</h2><button class="btn ghost" type="button" id="libClose">Закрыть</button></header>
+<div class="libBody">
+<div class="note">Справочник для подбора и настройки. Данные на 12.12.2026. Сохранение карточки не меняет текущий профиль, заказ или раскрой.</div>
+<details><summary>Загрузить цены XLSX</summary>
+<p class="note">Используйте первый лист шаблона WINDOW PRO. Пустые ячейки оставят прежние цены. Новые цены изменят только карточки.</p>
+<input id="libXlsx" type="file" accept=".xlsx" aria-label="Шаблон цен">
+<output id="libPreview" style="max-height:180px;overflow:auto"></output>
+<button type="button" class="btn" id="libApply" hidden>Применить цены</button></details>
+<div class="libGrid">
+<label>Раздел<select id="libType"><option>Профили</option><option>Фурнитура</option></select></label>
+<label>Поиск по серии или артикулу<input type="search" id="libSearch" placeholder="Например, S670.19"></label>
+<label>Отбор<select id="libFilter"></select></label>
+</div>
+<label><span id="libCount"></span><select id="libPick"></select></label>
+<div id="libCard">
+<article><h3 id="libName"></h3><div id="libFacts" class="libGrid"></div><p id="libNote"></p><a id="libSource" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Открыть источник ↗</a>　<a id="libMarket" target="_blank" rel="noopener noreferrer">Предложение в РФ ↗</a></article>
+<section id="libCheck"><h3>Предварительная проверка</h3><div id="libDims" class="libGrid"></div><output id="libAnswer" aria-live="polite"></output></section>
+<h3>Настройки предприятия</h3>
+<p class="note">Пустое поле означает, что данных нет. Заполняйте размеры по чертежам поставщика. Монтажная глубина не равна видимой ширине рамы. Цены вводятся вручную.</p>
+<form id="libForm"><div class="libGrid" id="libFields"></div><div class="btns"><button type="submit" class="btn">Сохранить карточку</button><button type="button" id="libExport" class="btn ghost">Скачать карточку JSON</button></div></form>
+<p id="libMsg" role="status"></p>
+</div></div></dialog>
