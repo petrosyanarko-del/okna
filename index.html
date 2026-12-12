@@ -379,7 +379,7 @@ function build0(win){
  const c=cfg[win.sys],cuts=[],glass=[],fits=[],err=[],dimsX=[],dimsY=[];
  const P={frames:[],bars:[],sash:[],fix:[],panels:[],thr:[],hnd:[]};let gasket=0,panelArea=0,CTX={};
  const DG=(()=>{const hs=hisArr(win).map((v,k)=>({k,v})).filter(o=>o.v>0).sort((a,b)=>a.v-b.v),vi=Math.max(0,Math.round(+win.vi||0));return{on:hs.length>0||vi>0,hs,vi}})();
- const GT=+win.gt||32,BW=Math.round(c.bRebate-GT),add=(p,len,q,ang,note)=>{if(len>0)cuts.push({p,len:Math.round(len),q,ang,note:p=="bead"?note+`, штапик ${BW} мм (${GT>=c.fMax?"тонкий":"толстый"})`:note,bw:p=="bead"?BW:0})};
+ const GT=+win.gt||32,BW=Math.round(c.bRebate-GT),add=(p,len,q,ang,note)=>{if(len>0)cuts.push({p,len:p==="sash"||p==="dsash"?+len.toFixed(2):Math.round(len),q,ang,note:p=="bead"?note+`, штапик ${BW} мм (${GT>=c.fMax?"тонкий":"толстый"})`:note,bw:p=="bead"?BW:0})};
  const steel=(len,q,note)=>add("steel",len-c.steelDed,q,"90/90",note);
  const fill=(lab,w,h,kind)=>{if(kind=="g"&&win.gl=="sand")kind="s";if(kind=="G")kind="g";w=Math.round(w);h=Math.round(h);if(w<80||h<80)err.push(`${lab}: слишком маленькое заполнение`);glass.push({lab,w,h,kind});add("bead",w+c.beadAdd,2,"45/45",`к ${kind=="s"?"сэндвичу":"стеклопакету"} ${lab}`);add("bead",h+c.beadAdd,2,"45/45",`к ${kind=="s"?"сэндвичу":"стеклопакету"} ${lab}`);gasket+=2*(w+h);if(kind=="s")panelArea+=w*h/1e6};
  function frameBox(x0,y0,W,H,face,prof,thr,note){
@@ -392,7 +392,7 @@ function build0(win){
  const FK=k=>k=="s"?"s":k=="G"?"G":"g",RK=k=>k=="s"||(k!="G"&&win.gl=="sand")?"s":"g";
  function fixed(lab,l,fk){fk=FK(fk);P.fix.push({...l,fk:RK(fk),ref:CTX});fill(lab,l.w+c.frameGlass,l.h+c.frameGlass,fk)}
  function sash(lab,sx,sy,sw,sh,t,side,open,L,pan,fit,handle=true,fk,pinv){fk=FK(fk);
-  add(L.p,sw+2*c.weld,2,"45/45",`створка ${lab} гориз.`);add(L.p,sh+2*c.weld,2,"45/45",`створка ${lab} верт.`);steel(sw,2,`в створку ${lab}`);steel(sh,2,`в створку ${lab}`);gasket+=2*(sw+sh);
+  add(L.p,sw+2*c.weld,2,"45/45",`створка ${lab} гориз. · готовая ${mmLevel(sw)} + 2 × ${c.weld} мм на сварку`);add(L.p,sh+2*c.weld,2,"45/45",`створка ${lab} верт. · готовая ${mmLevel(sh)} + 2 × ${c.weld} мм на сварку`);steel(sw,2,`в створку ${lab}`);steel(sh,2,`в створку ${lab}`);gasket+=2*(sw+sh);
   const gw=sw-L.glassDed;
   if(L!==WL&&DG.on){const IF=c.impostFace,fx0=sx+L.face,fx1=sx+sw-L.face,fy0=sy+L.face,fy1=sy+sh-L.face,iw=fx1-fx0;
    const ys=DG.hs.map(h=>({y:sy+sh-h.v,k:h.k})).filter(o=>o.y>fy0+IF+80&&o.y<fy1-IF-80),xs=[...Array(DG.vi)].map((_,i)=>fx0+iw*(i+1)/(DG.vi+1));
@@ -545,9 +545,9 @@ r.P.fix.forEach((f,j)=>{g+=`<rect data-el="x${j}" x="${X(f.x)}" y="${Y(f.y)}" wi
   if(s.handle&&!mini){const hx=s.t=="tilt"?mx:hand+(s.side=="l"?-1:1)*s.face*k/2,hy=s.t=="tilt"?y0+s.face*k/2:my;g+=s.t=="tilt"?`<rect x="${hx-14}" y="${hy-3}" width="28" height="6" rx="2" fill="#2b3040"/>`:`<rect x="${hx-3}" y="${hy-14}" width="6" height="28" rx="2" fill="#2b3040"/>`}});
  if(!mini){const dimH=(a,b,y,t)=>`<line x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="var(--ink)"/><line x1="${a}" y1="${y-6}" x2="${a}" y2="${y+6}" stroke="var(--ink)"/><line x1="${b}" y1="${y-6}" x2="${b}" y2="${y+6}" stroke="var(--ink)"/><text x="${(a+b)/2}" y="${y-6}" text-anchor="middle" font-size="14" fill="var(--ink)" font-family="Segoe UI">${t}</text>`;
   const dimV=(a,b,x,t)=>`<line x1="${x}" y1="${a}" x2="${x}" y2="${b}" stroke="var(--ink)"/><line x1="${x-6}" y1="${a}" x2="${x+6}" y2="${a}" stroke="var(--ink)"/><line x1="${x-6}" y1="${b}" x2="${x+6}" y2="${b}" stroke="var(--ink)"/><text transform="translate(${x-8},${(a+b)/2}) rotate(-90)" text-anchor="middle" font-size="14" fill="var(--ink)" font-family="Segoe UI">${t}</text>`;
-  r.dimsX.forEach(([a,b])=>g+=dimH(X(a),X(b),Y(B.H)+26,win.kind=="door"?+(b-a).toFixed(2):Math.round(b-a)));
+  r.dimsX.forEach(([a,b])=>g+=dimH(X(a),X(b),Y(B.H)+26,mmLevel(b-a)));
   g+=dimH(X(0),X(B.W),Y(B.H)+(r.dimsX.length?60:30),B.W);g+=dimV(Y(0),Y(B.H),X(0)-34,B.H);
-  r.dimsY.forEach(([a,b])=>g+=dimV(Y(a),Y(b),X(B.W)+34,Math.round(b-a)))
+  r.dimsY.forEach(([a,b])=>g+=dimV(Y(a),Y(b),X(B.W)+34,mmLevel(b-a)))
   const edge=X(B.W)+(r.dimsY.length?40:3),gap=16
   let next=68
   side.forEach((v,i)=>{
@@ -818,7 +818,7 @@ function shopDoc(){if(order.some(w=>build(w).P.blocked))return "<p>Раскро�
   const gl=r.glass.map(g=>`<tr><td>${g.kind=="s"?"Сэндвич "+(+w.gt||32)+" мм":GLH(w)} ${esc(g.lab)}</td><td class="n">${g.w} × ${g.h}</td><td class="n">${w.qty}</td></tr>`).join("");
   const ft=r.fits.map(f=>{const z=reze(f.k,f.sw,f.sh,r.c.axis,w.sys,w.fb,w.lk,w);return`<tr><td>${esc(f.lab)}: ${f.d}, створка ${f.sw} × ${f.sh}</td><td>${z.it.map(t=>esc(String(t).replace(/\s—\s[\d\s]+₽/g,""))).join("; ")}${z.warn.length?`<br><b style="color:#b42318">${esc(z.warn.join("; "))}</b>`:""}</td></tr>`}).join("");
   return`<div class="item" style="display:block"><h2 style="margin-top:0">Изделие ${i+1}: ${PNAME(w)}, ${SIZE(w)} мм, ${w.qty} шт · ${esc(r.c.name)}</h2>${exList(w).length?`<p><b>Дополнительно:</b> ${exList(w).map(e=>e[1]).join(", ")}</p>`:""}${pic(w,r)}${w.kind==="door"?`<p>Готовые створки слева направо, мм: ${r.P.sash.map(s=>s.w+" × "+s.h).join(" / ")}. Наплав на раму с каждой стороны ${DOOR_OVERLAP} мм. Припуск на сварку в раскрое ${r.c.weld} мм на торец.${w.leaves==2?" Перехлёст створок "+r.c.shtulpAdd+" мм. Вычет по длине штульпа "+r.c.shtulpDed+" мм.":""}</p>`:""}<table><tr><th>Профиль</th><th class="n">Длина, мм</th><th class="n">Шт</th><th class="n">Угол</th><th>Примечание</th></tr>${cuts}</table>${r.P.bars.length?"<h3>Оси импостов, мм</h3>"+levelTable(r):""}<table><tr><th>Заполнение</th><th class="n">Ш × В, мм</th><th class="n">Шт</th></tr>${gl}</table>${ft?`<table><tr><th>Створка</th><th>Фурнитура</th></tr>${ft}</table>`:""}</div>`}).join("");
- const bins=computeBins().map(o=>`<h2>${esc(cfg[o.sys].name)} · ${o.n||PN[o.p]}: ${o.bars.length} хлыст. по ${o.L} мм, отход ${o.waste.toFixed(1)}%</h2>${o.bars.map((b,j)=>`<div class="bar">Хлыст ${j+1}: ${b.pcs.map(p=>p.len+" (изд."+p.lab+")").join(" + ")} — остаток ${Math.max(0,Math.round(o.L-b.used))} мм${b.over?" ⚠ длиннее хлыста":""}</div>`).join("")}`).join("");
+ const bins=computeBins().map(o=>`<h2>${esc(cfg[o.sys].name)} · ${o.n||PN[o.p]}: ${o.bars.length} хлыст. по ${o.L} мм, отход ${o.waste.toFixed(1)}%</h2>${o.bars.map((b,j)=>`<div class="bar">Хлыст ${j+1}: ${b.pcs.map(p=>p.len+" (изд."+p.lab+")").join(" + ")} — остаток ${Math.max(0,mmLevel(o.L-b.used))} мм${b.over?" ⚠ длиннее хлыста":""}</div>`).join("")}`).join("");
  return head(`Цех ${META.no||""}`)+`<h1>Задание в цех</h1><p>Заказ № <b>${esc(META.no||"")}</b> от ${td()}</p>${items}<h2 style="font-size:20px;border-top:2px solid #111;padding-top:12px">Раскрой по хлыстам</h2>${bins}</body></html>`}
 const fname=(a)=>(a.replace(/[^0-9A-Za-zА-Яа-яЁё _.-]/g," ").replace(/\s+/g," ").trim()||"zakaz")+".html";
 function dlFile(name,blob,msg){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);msg.textContent=`Файл «${name}» сохранён в папку «Загрузки».`}
