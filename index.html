@@ -6,6 +6,33 @@
 #widths td:first-child{font-size:15px}
 #widths p{margin:6px 0;font-size:15px}
 @media(max-width:860px){.main #widths{order:-1}}
+</style><style>
+#orderDialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:min(960px,96vw);max-width:96vw;max-height:92dvh;padding:0 12px 12px;overscroll-behavior:contain}
+#orderDialog::backdrop{background:#07153299}
+#orderDialog .panel{min-width:0;padding:12px}
+.workhead,.worktabs,.qtyControls{display:flex;align-items:center;gap:6px}
+.workhead{justify-content:space-between;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:2;overflow-wrap:anywhere}
+.worktabs{flex-wrap:wrap;margin-bottom:12px}
+.worktabs [aria-pressed=true]{color:white;background:#1545cb}
+#docsMenu .mnp,#clientsMenu .mnp{width:min(340px,94vw);max-height:65dvh;overflow:auto}
+#docsMenu .mnb{width:100%;text-align:left;margin-bottom:4px}
+#docsMenu [data-work]{font-weight:600;background:var(--pane)}
+.qtyControls button{width:38px;height:40px;padding:0;font-size:21px}
+.qtyControls button:disabled{opacity:.4}
+.qtyControls input{width:68px;min-width:0;text-align:center;padding:4px;font-size:16px;appearance:textfield}
+.qtyControls input::-webkit-inner-spin-button{appearance:none}
+@media(max-width:850px){
+#orderDialog .row3,#orderDialog .row2{grid-template-columns:1fr}
+#tOrder,#tOrder tbody,#tOrder tfoot,#tOrder tfoot tr{display:block}
+#tOrder thead{display:none}
+#tOrder tbody tr[data-row]{display:grid;grid-template-columns:auto 1fr;gap:5px;border-bottom:1px solid var(--line);padding:12px 0}
+#tOrder tr[data-row] td{border:0;white-space:normal!important;text-align:left}
+#tOrder tr[data-row] td:nth-child(2){grid-row:2/4;grid-column:1}
+#tOrder tr[data-row] td:nth-child(n+6){grid-column:1/-1}
+#tOrder tr[data-row] td:nth-child(7){font-size:18px;font-weight:600}
+#tOrder tfoot td{white-space:normal}
+#tOrder tr[data-row] td:nth-child(6) .qtyControls:before{content:"Шт."}
+}
 </style></head><body>
 <style>
 /* Автономная версия для Windows: работает без интернета, данные хранятся на этом компьютере */
@@ -90,8 +117,8 @@ body:not(.open)>*:not(#lock):not(script):not(style){display:none!important}body.
   <details class="mn"><summary>Профиль: <span id="mnSys"></span> ▾</summary><div class="mnp"><div class="sys" id="sysBtns"></div></div></details>
   <details class="mn"><summary>Фурнитура ▾</summary><div class="mnp" id="mnFb"></div></details>
   <details class="mn"><summary>Вид ▾</summary><div class="mnp" id="mnView"></div></details>
-  <details class="mn"><summary>Документы ▾</summary><div class="mnp"><div class="note" style="margin-bottom:6px">По текущему заказу (только отмеченные галочками позиции)</div><button type="button" class="mnb" data-doc="docClient">Коммерческое предложение</button><button type="button" class="mnb" data-doc="docContract">Договор</button><button type="button" class="mnb" data-doc="docAct">Акт приёма-передачи</button><button type="button" class="mnb" data-doc="docShop">Задание в цех</button><button type="button" class="mnb" data-doc="docBuy">Закупка материалов</button><button type="button" class="mnb" data-doc="docInst">Наряд установщику</button><button type="button" class="mnb" data-dvo="gls">Заказ стеклопакетов (таблица)</button><button type="button" class="mnb" data-gxl="1">Заявка на стеклопакеты в Excel (бланк поставщика)</button><button type="button" class="mnb" data-gmail="1">Отправить заявку поставщику на почту</button></div></details>
-  <details class="mn"><summary>Клиенты ▾</summary><div class="mnp"><label for="tbFind" style="margin-top:0">Найти клиента: ФИО, телефон, № заказа</label><input id="tbFind" type="search" autocomplete="off" placeholder="Петров или +7 900…"><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn" id="tbNew">＋ Новый клиент / заказ</button><button type="button" class="btn ghost" data-go="dealSec">Все заказы</button></div></div></details>
+  <details class="mn" id="docsMenu"><summary>Документы ▾</summary><div class="mnp"><button class="mnb" data-work="client" type="button">Клиент и реквизиты</button><button class="mnb" data-work="archive" type="button">Документы заказа</button><button class="mnb" data-work="payments" type="button">Статус и оплаты</button><hr><div class="note" style="margin-bottom:6px">По текущему заказу (только отмеченные галочками позиции)</div><button type="button" class="mnb" data-doc="docClient">Коммерческое предложение</button><button type="button" class="mnb" data-doc="docContract">Договор</button><button type="button" class="mnb" data-doc="docAct">Акт приёма-передачи</button><button type="button" class="mnb" data-doc="docShop">Задание в цех</button><button type="button" class="mnb" data-doc="docBuy">Закупка материалов</button><button type="button" class="mnb" data-doc="docInst">Наряд установщику</button><button type="button" class="mnb" data-dvo="gls">Заказ стеклопакетов (таблица)</button><button type="button" class="mnb" data-gxl="1">Заявка на стеклопакеты в Excel (бланк поставщика)</button><button type="button" class="mnb" data-gmail="1">Отправить заявку поставщику на почту</button></div></details>
+  <details class="mn" id="clientsMenu"><summary>Клиенты ▾</summary><div class="mnp"><button type="button" class="mnb" data-work="client">Карточка текущего клиента</button><label for="tbFind" style="margin-top:0">Найти клиента: ФИО, телефон, № заказа</label><input id="tbFind" type="search" autocomplete="off" placeholder="Петров или +7 900…"><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn" id="tbNew">＋ Новый клиент / заказ</button><button type="button" class="btn ghost" data-go="dealSec">Все заказы</button></div></div></details>
   <button type="button" class="mnb" data-go="setSec">Настройки</button>
   <button type="button" class="mnb" id="libOpen">Каталог систем</button>
 </div></header>
@@ -119,7 +146,10 @@ body:not(.open)>*:not(#lock):not(script):not(style){display:none!important}body.
   <p class="note" id="dlSum"></p>
   <h2 id="curTitle" style="margin-top:24px">Текущий заказ</h2>
   <p class="note" id="sync">Заказ и цены хранятся на этом компьютере.</p>
-  <div class="panel" style="margin-bottom:14px"><h2>Клиент</h2>
+  <dialog id="orderDialog" aria-labelledby="orderTitle">
+   <div class="workhead"><div><strong id="orderTitle"></strong></div><button id="orderClose" type="button" class="mini">Закрыть</button></div>
+   <div class="worktabs"><button class="mini" data-work="client">Клиент</button><button class="mini" data-work="archive">Документы заказа</button><button class="mini" data-work="payments">Статус и оплаты</button></div>
+   <div class="panel" data-pane="client"><h2>Клиент</h2>
    <div class="row3"><div><label for="cl_name">ФИО клиента</label><input id="cl_name" data-m="name" placeholder="Петров Иван Сергеевич"></div><div><label for="cl_phone">Телефон</label><input id="cl_phone" data-m="phone" type="tel" placeholder="+7 900 000-00-00"></div><div><label for="cl_no">№ заказа</label><input id="cl_no" data-m="no"></div></div>
    <div class="row2"><div><label for="cl_co">Ваша компания</label><input id="cl_co" data-m="co" placeholder="Название завода"></div><div><label for="cl_cophone">Телефон компании</label><input id="cl_cophone" data-m="cophone"></div></div>
    <div class="row2"><div><label for="cl_logo">Логотип для КП (картинка)</label><input id="cl_logo" type="file" accept="image/*"></div><div><label>&nbsp;</label><button class="btn ghost" type="button" id="cl_logoDel">Убрать логотип</button> <span class="note" id="cl_logoSt"></span></div></div>
@@ -142,12 +172,13 @@ body:not(.open)>*:not(#lock):not(script):not(style){display:none!important}body.
    <div id="docView" hidden style="margin-top:14px"><div class="btns" style="margin-top:0"><button class="btn ghost" type="button" data-dv="kp">КП</button><button class="btn ghost" type="button" data-dv="dg">Договор</button><button class="btn ghost" type="button" data-dv="act">Акт</button><button class="btn ghost" type="button" data-dv="shop">Цех</button><button class="btn ghost" type="button" data-dv="buy">Закупка</button><button class="btn ghost" type="button" data-dv="inst">Установщику</button><button class="btn" type="button" id="dvPrint">Печать / PDF</button><button class="btn" type="button" id="dvSave">Сохранить файл</button><button class="btn" type="button" id="dvArc">В документы заказа</button><button class="btn ghost" type="button" id="dvClose">Закрыть</button></div>
    <p class="note">Документ обновляется сразу, когда вы меняете ФИО, реквизиты, суммы или заказ.</p><iframe id="dvFrame" title="Документ" style="width:100%;height:80vh;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:6px"></iframe></div>
    <p class="note" id="docMsg">Клиенту уходят размеры, чертежи и цены продажи, без закупочных цен. В цех уходят раскрой, стеклопакеты и фурнитура, без цен. Файлы сохраняются в папку «Загрузки».</p></div>
-  <div class="panel" style="margin-bottom:14px"><h2>Документы заказа</h2><p class="note">Документы хранятся внутри заказа такими, какими были в момент сохранения: открывайте для просмотра и скачивайте, когда нужно. Сохранить один документ — кнопка «В документы заказа» над просмотром.</p><div class="btns" style="margin-top:0"><button class="btn ghost" id="arcAll" type="button">Сохранить все документы заказа</button></div><div class="scroll"><table id="arcTab"></table></div><p class="note" id="arcMsg"></p></div>
-  <div class="panel" style="margin-bottom:14px"><h2>Статус и оплаты</h2>
+  <div class="panel" data-pane="archive"><h2>Документы заказа</h2><p class="note">Документы хранятся внутри заказа такими, какими были в момент сохранения: открывайте для просмотра и скачивайте, когда нужно. Сохранить один документ — кнопка «В документы заказа» над просмотром.</p><div class="btns" style="margin-top:0"><button class="btn ghost" id="arcAll" type="button">Сохранить все документы заказа</button></div><div class="scroll"><table id="arcTab"></table></div><p class="note" id="arcMsg"></p></div>
+  <div class="panel" data-pane="payments"><h2>Статус и оплаты</h2>
    <div class="row3"><div><label for="dlStatus">Статус заказа</label><select id="dlStatus"></select></div><div><label for="payD">Дата оплаты</label><input id="payD" type="date"></div><div><label for="payS">Сумма оплаты, ₽</label><input id="payS" type="number" min="0"></div></div>
    <label for="payN">Комментарий: наличные, перевод, счёт</label><input id="payN">
    <div class="btns"><button class="btn ghost" type="button" id="payAdd">Добавить оплату</button></div>
    <div class="scroll"><table id="payTab"></table></div><p class="note" id="payMsg"></p></div>
+  </dialog>
   <div class="scroll"><table id="tOrder"></table></div>
   <div id="opt" style="margin-top:20px"></div>
 </section>
@@ -637,7 +668,7 @@ function renderForm(){const K=S.kind;separateAxes();let h=`<h2>Изделие</h
  if(K=="balcony")h+=`<div class="grp"><b>Дверь</b><div class="row2">${sel("side","Петли двери",[["l","Слева (ручка справа)"],["r","Справа (ручка слева)"]])}${num("P","Сэндвич снизу, мм")}</div></div><div class="grp"><b>Окно рядом</b><div class="row3">${num("bW","Ширина, мм",300)}${num("bH","Высота, мм",300)}${sel("bSide","Окно",[["l","Слева"],["r","Справа"]])}</div>${sel("n","Секций окна",[...Array(20)].map((_,i)=>[i+1,i+1]))}</div>`+secHtml();
  h+=exHtml();h+=EDIT!=null?`<div class="btns"><button class="btn" type="button" id="add">Сохранить изменения (позиция ${EDIT+1})</button><button class="btn ghost" type="button" id="addCancel">Отменить правку</button></div>`:`<div class="btns"><button class="btn" type="button" id="add">Добавить в заказ</button></div>`;$("f").innerHTML=h;if($("addQuick"))$("addQuick").textContent=EDIT==null?"＋ В заказ":"Сохранить изменения";if($("addCancel"))$("addCancel").onclick=()=>{EDIT=null;renderForm()};
  if(!$("f").dataset.acts){$("f").dataset.acts=1;$("f").addEventListener("click",e=>{const btn=e.target.closest("[data-act]");if(btn)secAct(btn.dataset.act,+btn.dataset.i)})}
- $("add").onclick=()=>{const er=build(norm(JSON.parse(JSON.stringify({...S,sys:cur})))).err[0];if(er){$("add").textContent="Проверьте конструкцию";$("cap").textContent=er;setTimeout(()=>{const b=$("add");if(b&&b.textContent=="Проверьте конструкцию")b.textContent=EDIT==null?"Добавить в заказ":"Сохранить изменения"},2500);return}addOrder(norm(JSON.parse(JSON.stringify({...S,sys:cur}))));$("add").textContent="Добавлено ✓";setTimeout(()=>{const b=$("add");if(b&&b.textContent=="Проверьте конструкцию")b.textContent=EDIT==null?"Добавить в заказ":"Сохранить изменения"},1200)}}
+ $("add").onclick=()=>{if(!Number.isInteger(S.qty)||S.qty<1||S.qty>20000){$("cap").textContent="Укажите целое количество от 1 до 20 000";$("f_qty").focus();return}const er=build(norm(JSON.parse(JSON.stringify({...S,sys:cur})))).err[0];if(er){$("add").textContent="Проверьте конструкцию";$("cap").textContent=er;setTimeout(()=>{const b=$("add");if(b&&b.textContent=="Проверьте конструкцию")b.textContent=EDIT==null?"Добавить в заказ":"Сохранить изменения"},2500);return}addOrder(norm(JSON.parse(JSON.stringify({...S,sys:cur}))));$("add").textContent="Добавлено ✓";setTimeout(()=>{const b=$("add");if(b&&b.textContent=="Проверьте конструкцию")b.textContent=EDIT==null?"Добавить в заказ":"Сохранить изменения"},1200)}}
 
 const FILMS=[["","Обычное стекло"],["energy","Энергосберегающее (И-стекло)"],["multi","Мультифункциональное"],["tripl","Триплекс"],["tint","Тонированное"],["mat","Матовое"],["temp","Закалённое"],["arm","С бронеплёнкой"]],FILMP={energy:"gEnergy",multi:"gMulti",tripl:"gTripl",tint:"gTint",mat:"gMat",temp:"gTemp",arm:"gArm"};
 const FILLS=[["Стеклопакет",[["g1|24","24 мм · 4-16-4 (1-камерный)"],["g1|32","32 мм · 4-24-4 (1-камерный)"],["g2|32","32 мм · 4-10-4-10-4 (2-камерный)"],["g2|40","40 мм · 4-14-4-14-4 (2-камерный)"],["g2|24","24 мм · 4-6-4-6-4 (2-камерный)"],["g1|40","40 мм · 4-32-4 (1-камерный)"]]],["Сэндвич-панель",[["sand|24","Сэндвич 24 мм"],["sand|32","Сэндвич 32 мм"],["sand|40","Сэндвич 40 мм"]]],["Стекло обычное",[["glass|4","Стекло 4 мм"],["glass|6","Стекло 6 мм"],["glass|8","Стекло 8 мм"],["glass|10","Стекло 10 мм"]]]];
@@ -690,7 +721,7 @@ function computeBins(){if(order.some(w=>build(w).P.blocked))return [];const bins
 function optimize(){if(order.some(w=>build(w).P.blocked)){$("opt").textContent="Раскрой остановлен. Уточните ширину активной створки в заказе.";return}const out=computeBins();
  $("opt").innerHTML=out.length?out.map(o=>`<div class="prof"><h3>${esc(cfg[o.sys].name)} · ${o.n||PN[o.p]} <span>${o.bars.length} хлыст. по ${o.L} мм · отход ${o.waste.toFixed(1)}%</span></h3><div class="bars">${o.bars.map(b=>`<div class="bar">${b.pcs.map(p=>`<i style="width:${Math.min(100,p.len/o.L*100)}%" title="${p.len} мм, изделие ${p.lab}">${p.len}</i>`).join("")}</div>`).join("")}</div></div>`).join(""):`<p class="note">Добавьте изделия в заказ, и здесь появится раскрой по хлыстам.</p>`}
 
-function renderOrder(){let tot=0;const rows=order.map((w,i)=>{const r=build(w);tot+=r.price*w.qty;return`<tr data-row="${i}"${w.off?' class="off"':""}><td class="n"><input type="checkbox" data-on="${i}"${w.off?"":" checked"} title="Включить в документы" aria-label="Позиция ${i+1} в документах"> ${i+1}</td><td class="thumb">${tpic(w,r)}</td><td>${esc(cfg[w.sys].name)}</td><td>${PNAME(w)}</td><td class="n">${SIZE(w)}</td><td class="n">${w.qty}</td><td class="n">${r.P.blocked?"Уточните ширину":rub(r.price*w.qty)}</td><td style="white-space:nowrap"><button class="del" data-edit="${i}" type="button" style="margin-right:6px">Изменить</button><button class="del" data-del="${i}" type="button">Убрать</button></td></tr>`}).join("");
+function renderOrder(){let tot=0;const rows=order.map((w,i)=>{const r=build(w);tot+=r.price*w.qty;return`<tr data-row="${i}"${w.off?' class="off"':""}><td class="n"><input type="checkbox" data-on="${i}"${w.off?"":" checked"} title="Включить в документы" aria-label="Позиция ${i+1} в документах"> ${i+1}</td><td class="thumb">${tpic(w,r)}</td><td>${esc(cfg[w.sys].name)}</td><td>${PNAME(w)}</td><td class="n">${SIZE(w)}</td><td class="n"><div class="qtyControls"><button type="button" class="mini" data-step="-1" aria-label="Уменьшить количество в позиции ${i+1}" ${w.qty<=1?"disabled":""}>−</button><input type="number" inputmode="numeric" min="1" max="20000" step="1" aria-label="Количество в позиции ${i+1}" data-qty="${i}" value="${Number(w.qty)}"><button type="button" class="mini" data-step="1" aria-label="Увеличить количество в позиции ${i+1}" ${w.qty>=20000?"disabled":""}>+</button></div></td><td class="n">${r.P.blocked?"Уточните ширину":rub(r.price*w.qty)}</td><td style="white-space:nowrap"><button class="del" data-edit="${i}" type="button" style="margin-right:6px">Изменить</button><button class="del" data-del="${i}" type="button">Убрать</button></td></tr>`}).join("");
  $("tOrder").innerHTML=`<thead><tr><th class="n">№</th><th>Вид</th><th>Профиль</th><th>Изделие</th><th class="n">Размер</th><th class="n">Шт</th><th class="n">Сумма</th><th></th></tr></thead><tbody>${rows||`<tr><td colspan="8" class="note">Заказ пуст</td></tr>`}</tbody>${order.length?`<tfoot><tr><td colspan="6">Итого по заказу <span class="note">(галочка — позиция идёт в документы; двойной клик — изменить)</span></td><td class="n">${order.some(w=>build(w).P.blocked)?"—":rub(tot)}</td><td></td></tr></tfoot>`:""}`;
  optimize();save("okna-order2",order)}
 
@@ -791,6 +822,34 @@ $("f").addEventListener("click",e=>{const b=e.target.closest("[data-addhi],[data
  else if(b.dataset.addvi)S.vi=(+S.vi||0)+1;else{S.his="";S.vi=0;S.hi1=S.hi2=S.hi3=S.hi4=0}
  renderForm();update()});
 $("cat").onclick=e=>{const b=e.target.closest("button[data-p]");if(!b)return;presetIdx=+b.dataset.p;S=norm({sys:cur,qty:S.qty,gl:S.gl,fb:S.fb,...JSON.parse(JSON.stringify(PRESETS[presetIdx][1]))});[...$("cat").children].forEach((x,i)=>x.setAttribute("aria-pressed",i==presetIdx));EDIT=null;renderForm();update();document.querySelectorAll(".mn[open]").forEach(d=>d.open=false)};
+for(const menuId of ["docsMenu","clientsMenu"])$(menuId).addEventListener("toggle",e=>{
+ if(!e.target.open)return
+ document.querySelectorAll(".mn[open]").forEach(node=>{if(node!==e.target)node.open=false})
+ const menu=e.target.querySelector(".mnp")
+ menu.style.left="0px"
+ const rect=menu.getBoundingClientRect()
+ menu.style.left=Math.min(0,innerWidth-rect.right-8)+"px"
+ menu.style.maxHeight=Math.max(130,innerHeight-rect.top-16)+"px"
+})
+function changeQty(input,step=0){
+ const i=Number(input.dataset.qty),item=order[i]
+ if(!item)return
+ const value=input.valueAsNumber
+ if(!Number.isInteger(value)||value<1||value>20000){input.value=item.qty;return}
+ const qty=Math.max(1,Math.min(20000,value+step))
+ if(qty===item.qty){input.value=qty;return}
+ item.qty=qty
+ if(EDIT===i){S.qty=qty;$("f_qty").value=qty;update()}
+ renderOrder()
+ clearTimeout(dealT);saveDeal();renderPays()
+}
+$("tOrder").addEventListener("change",e=>{if(e.target.matches("[data-qty]"))changeQty(e.target)})
+$("tOrder").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("[data-qty]")){e.preventDefault();e.target.blur()}})
+$("tOrder").addEventListener("mousedown",e=>{if(e.target.closest("[data-step]"))e.preventDefault()})
+$("tOrder").addEventListener("click",e=>{
+ const btn=e.target.closest("[data-step]")
+ if(btn)changeQty(btn.parentElement.querySelector("input"),Number(btn.dataset.step))
+})
 $("tOrder").ondblclick=e=>{if(e.target.closest("button,input"))return;const tr=e.target.closest("tr[data-row]"),b=tr&&tr.querySelector("[data-edit]");if(b)b.click()};
 $("tOrder").onclick=e=>{const on=e.target.dataset.on;if(on!=null&&order[+on]){order[+on].off=e.target.checked?0:1;e.target.closest("tr").classList.toggle("off",!e.target.checked);save("okna-order2",order);if(typeof dvRender=="function")dvRender();return}const d=e.target.dataset.del;if(d!=null){delOrder(+d);return}const ed=e.target.dataset.edit;if(ed!=null&&order[+ed]){EDIT=+ed;S=norm(JSON.parse(JSON.stringify(order[EDIT])));if(S.sys!=cur){cur=S.sys;save("okna-sys",cur);renderSet()}renderForm();update();$("f").scrollIntoView({behavior:"smooth"})}};
 $("sysBtns").onclick=e=>{const k=e.target.dataset.sys;if(!k)return;cur=k;save("okna-sys",cur);renderSet();renderForm();update()};
@@ -982,7 +1041,22 @@ document.addEventListener("click",event=>{
 },true);
 const DOCS={gls:["Стеклопакеты",glassDoc],kp:["КП",clientDoc],dg:["Договор",contractDoc],act:["Акт",actDoc],shop:["Цех",shopDoc],buy:["Закупка",()=>buyDoc()],inst:["Установщику",()=>buyDoc(true)]};let dvCur=null,dvT=0;
 function dvRender(){if(dvCur)$("dvFrame").srcdoc=order.length?DOCS[dvCur][1]():`<p style="font:16px Arial;padding:20px">Сначала добавьте изделия в заказ.</p>`}
-function dvShow(k){dvCur=k;$("docView").hidden=false;document.querySelectorAll("[data-dv]").forEach(b=>{b.className="btn"+(b.dataset.dv==k?"":" ghost");b.setAttribute("aria-pressed",b.dataset.dv==k)});dvRender();$("docView").scrollIntoView({behavior:"smooth",block:"start"})}
+function openWork(key){
+ clearTimeout(dealT);saveDeal()
+ const box=$("orderDialog")
+ document.querySelectorAll(".mn[open]").forEach(d=>d.open=false)
+ box.querySelectorAll("[data-pane]").forEach(p=>p.hidden=p.dataset.pane!==key)
+ box.querySelectorAll("[data-work]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.work===key))
+ $("orderTitle").textContent=$("curTitle").textContent
+ if(key==="payments")renderPays()
+ if(key==="archive")renderArc()
+ if(!box.open)box.showModal()
+ box.scrollTop=0
+}
+document.querySelectorAll("[data-work]").forEach(b=>b.onclick=()=>openWork(b.dataset.work))
+$("orderClose").onclick=()=>$("orderDialog").close()
+$("orderDialog").addEventListener("close",()=>{$("dvClose").click();clearTimeout(dealT);saveDeal()})
+function dvShow(k){openWork("client");dvCur=k;$("docView").hidden=false;document.querySelectorAll("[data-dv]").forEach(b=>{b.className="btn"+(b.dataset.dv==k?"":" ghost");b.setAttribute("aria-pressed",b.dataset.dv==k)});dvRender();$("docView").scrollIntoView({behavior:"smooth",block:"start"})}
 const dvSoon=()=>{if(!dvCur)return;clearTimeout(dvT);dvT=setTimeout(dvRender,300)};
 $("docClient").onclick=()=>dvShow("kp");$("docContract").onclick=()=>dvShow("dg");$("docAct").onclick=()=>dvShow("act");$("docShop").onclick=()=>dvShow("shop");$("docBuy").onclick=()=>dvShow("buy");$("docInst").onclick=()=>dvShow("inst");
 $("docView").addEventListener("click",e=>{const k=e.target.dataset.dv;if(k)dvShow(k)});
@@ -997,7 +1071,7 @@ async function arcAdd(ks){const m=$("arcMsg");if(order.some(w=>build(w).P.blocke
 $("dvArc").onclick=()=>{if(dvCur){arcAdd([dvCur]);$("docMsg").textContent="Документ сохранён в «Документы заказа»."}else $("docMsg").textContent="Это уже сохранённый документ."};
 $("arcAll").onclick=()=>arcAdd(Object.keys(DOCS));
 $("arcTab").onclick=e=>{const b=e.target,ds=(DEAL&&DEAL.docs)||[],id=b.dataset.aop||b.dataset.adl||b.dataset.adel;if(!id)return;const d=ds.find(x=>x.id==id);if(!d)return;
- if(b.dataset.aop){dvCur=null;$("docView").hidden=false;document.querySelectorAll("[data-dv]").forEach(x=>{x.className="btn ghost";x.setAttribute("aria-pressed",false)});gunS(d.html).then(H=>{$("dvFrame").srcdoc=H});$("docMsg").textContent=`Открыт сохранённый документ «${d.t}» от ${new Date(d.at).toLocaleString("ru-RU")}.`;$("docView").scrollIntoView({behavior:"smooth",block:"start"})}
+ if(b.dataset.aop){openWork("client");dvCur=null;$("docView").hidden=false;document.querySelectorAll("[data-dv]").forEach(x=>{x.className="btn ghost";x.setAttribute("aria-pressed",false)});gunS(d.html).then(H=>{$("dvFrame").srcdoc=H});$("docMsg").textContent=`Открыт сохранённый документ «${d.t}» от ${new Date(d.at).toLocaleString("ru-RU")}.`;$("docView").scrollIntoView({behavior:"smooth",block:"start"})}
  else if(b.dataset.adl)gunS(d.html).then(H=>dlFile(fname(`${d.t} ${META.no||""} ${META.name||""} ${new Date(d.at).toLocaleDateString("ru-RU")}`),new Blob([H],{type:"text/html"}),$("arcMsg")));
  else{clearTimeout(dealT);saveDeal();DEAL={...DEAL,docs:ds.filter(x=>x.id!=id)};saveDeal();renderArc();$("arcMsg").textContent="Документ удалён из заказа."}};
 document.querySelectorAll("[data-m]").forEach(i=>i.addEventListener("input",dvSoon));
@@ -1134,7 +1208,7 @@ function saveDeal(){if(!DEAL)return;const s=snap(),i=DEALS.findIndex(d=>d.id==s.
  s.at=Date.now();DEAL=s;if(i>=0)DEALS[i]=s;else DEALS.unshift(s);persist();dbPut(s);renderDeals()}
 const dealSoon=()=>{clearTimeout(dealT);dealT=setTimeout(()=>{saveDeal();renderPays()},700)};
 function newNo(){const d=new Date(),pf=`${String(d.getFullYear()).slice(2)}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}-`;let n=1;while(DEALS.some(x=>x.meta&&x.meta.no==pf+n))n++;return pf+n}
-function loadState(d){DEAL=d;CUR=d.id;DEAL_KEYS.forEach(k=>{META[k]=d.meta&&d.meta[k]||""});if(!META.no)META.no=newNo();order=(d.items||[]).map(norm);save("okna-meta",META);persist();fillMeta();renderOrder();renderPays();renderDeals();dvSoon()}
+function loadState(d){if(EDIT!=null){EDIT=null;renderForm()}$("payS").value="";$("payN").value="";DEAL=d;CUR=d.id;DEAL_KEYS.forEach(k=>{META[k]=d.meta&&d.meta[k]||""});if(!META.no)META.no=newNo();order=(d.items||[]).map(norm);save("okna-meta",META);persist();fillMeta();renderOrder();renderPays();renderDeals();dvSoon()}
 function openDeal(id){clearTimeout(dealT);saveDeal();const d=DEALS.find(x=>x.id==id);if(d){loadState(d);$("curTitle").scrollIntoView({behavior:"smooth",block:"start"})}}
 function newDeal(){clearTimeout(dealT);saveDeal();const d={id:rid(),meta:{no:newNo()},items:[],status:"new",pays:[],created:Date.now(),at:Date.now(),total:0};DEALS.unshift(d);persist();dbPut(d);loadState(d)}
 function delDeal(id){DEALS=DEALS.filter(d=>d.id!=id);if(hasDB())DB.doc("deals/"+id).delete().catch(()=>{});persist();if(CUR==id){if(DEALS.length)loadState(DEALS[0]);else newDeal()}else renderDeals()}
@@ -1162,7 +1236,7 @@ function dealsInit(){DEALS=DEALS.filter(d=>d&&d.id);let d=DEALS.find(x=>x.id==CU
  if(!d){if(!DEALS.length){d={id:rid(),meta:{},items:itemsClean(order),status:"new",pays:[],created:Date.now(),at:Date.now(),total:0};DEAL_KEYS.forEach(k=>{if(META[k])d.meta[k]=META[k]});DEALS.push(d)}else d=DEALS[0]}
  DEAL=d;CUR=d.id;DEAL_KEYS.forEach(k=>{META[k]=d.meta&&d.meta[k]||""});if(!META.no)META.no=d.meta.no||newNo();order=(d.items||[]).map(norm);persist();
  $("dlFilt").innerHTML=opt("","Все")+STATUSES.map(([v,x])=>opt(v,x,"")).join("");$("payD").value=new Date().toISOString().slice(0,10)}
-$("dlNew").onclick=newDeal;$("tbNew").onclick=()=>{document.querySelectorAll(".mn[open]").forEach(d=>d.open=false);$("dealSec").classList.remove("vhid");newDeal();$("dealSec").scrollIntoView({behavior:"smooth"})};$("tbFind").addEventListener("input",()=>{const f=$("dlFind");f.value=$("tbFind").value;f.dispatchEvent(new Event("input",{bubbles:true}))});$("tbFind").addEventListener("keydown",e=>{if(e.key=="Enter"){document.querySelectorAll(".mn[open]").forEach(d=>d.open=false);$("dealSec").classList.remove("vhid");$("dlTab").scrollIntoView({behavior:"smooth"})}});$("dlFind").addEventListener("input",renderDeals);$("dlFilt").addEventListener("change",renderDeals);
+$("dlNew").onclick=()=>{newDeal();openWork("client")};$("tbNew").onclick=()=>{document.querySelectorAll(".mn[open]").forEach(d=>d.open=false);$("dealSec").classList.remove("vhid");newDeal();openWork("client")};$("tbFind").addEventListener("input",()=>{const f=$("dlFind");f.value=$("tbFind").value;f.dispatchEvent(new Event("input",{bubbles:true}))});$("tbFind").addEventListener("keydown",e=>{if(e.key=="Enter"){document.querySelectorAll(".mn[open]").forEach(d=>d.open=false);$("dealSec").classList.remove("vhid");$("dlTab").scrollIntoView({behavior:"smooth"})}});$("dlFind").addEventListener("input",renderDeals);$("dlFilt").addEventListener("change",renderDeals);
 $("dlTab").addEventListener("change",e=>{const id=e.target.dataset.dst;if(id)setStatus(id,e.target.value)});
 $("dlTab").addEventListener("click",e=>{const b=e.target;if(b.dataset.dopen)openDeal(b.dataset.dopen);else if(b.dataset.ddel){const id=b.dataset.ddel;sure(b,"Точно удалить?",()=>delDeal(id))}});
 $("dlStatus").addEventListener("change",e=>setStatus(CUR,e.target.value));
