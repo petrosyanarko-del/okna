@@ -256,8 +256,8 @@ const COMMON={sashFace:77,impostAdd:18,weld:3,beadAdd:4,steelDed:100,whip:6000,k
 const DEF={
  rehau:{...COMMON,axis:13,name:"REHAU",frameFace:63,impostFace:82,overlap:7,sashGlass:110,frameGlass:20,dFrame:70,dSash:116,dSashGlass:212,pFrame:520,pSash:560,pImpost:600,pDFrame:650,pDSash:900,pShtulp:500,pBead:110},
  kbe:{...COMMON,axis:9,name:"KBE",frameFace:64,impostFace:84,overlap:7,sashGlass:114,frameGlass:18,dFrame:70,dSash:116,dSashGlass:212,pFrame:470,pSash:510,pImpost:550,pDFrame:600,pDSash:850,pShtulp:460,pBead:100},
- rleco:{...COMMON,axis:13,name:"R-Line ECO 60",sashWeld:3,sashAxisDed:22,whip:6500,shtArt:"Монблан арт. 3763000 (ложный импост)",frameFace:44,sashFace:79,impostFace:78,overlap:7,sashGlass:134,frameGlass:24,impostAdd:40,beadAdd:10,dFrame:64,dSash:116,dOverlap:7,dSashGlass:208,pFrame:400,pSash:440,pImpost:480,pDFrame:400,pDSash:700,pShtulp:400,pBead:85},
- rl70:{...COMMON,axis:13,name:"R-Line 70",sashWeld:3,sashAxisDed:22,whip:6500,shtArt:"Монблан арт. 3763000 (ложный импост)",frameFace:44,sashFace:78,impostFace:80,overlap:7,sashGlass:132,frameGlass:24,impostAdd:40,beadAdd:10,dFrame:64,dSash:116,dOverlap:7,dSashGlass:208,pFrame:460,pSash:500,pImpost:540,pDFrame:460,pDSash:780,pShtulp:440,pBead:95}};
+ rleco:{...COMMON,axis:13,name:"R-Line ECO 60",sashWeld:3,sashAxisDed:22,whip:6500,shtArt:"Монблан арт. 3763000 (ложный импост)",frameFace:44,sashFace:79,impostFace:78,overlap:7,sashGlass:134,frameGlass:24,impostAdd:40,beadAdd:10,dFrame:44,dSash:116,dOverlap:7,dSashGlass:208,pFrame:400,pSash:440,pImpost:480,pDFrame:400,pDSash:700,pShtulp:400,pBead:85},
+ rl70:{...COMMON,axis:13,name:"R-Line 70",sashWeld:3,sashAxisDed:22,whip:6500,shtArt:"Монблан арт. 3763000 (ложный импост)",frameFace:44,sashFace:78,impostFace:80,overlap:7,sashGlass:132,frameGlass:24,impostAdd:40,beadAdd:10,dFrame:44,dSash:116,dOverlap:7,dSashGlass:208,pFrame:460,pSash:500,pImpost:540,pDFrame:460,pDSash:780,pShtulp:440,pBead:95}};
 // Системы REHAU. Вычеты и цены скопированы с базового REHAU: сверьте с каталогом и поправьте в настройках профиля
 [["rehau_blitz","REHAU Blitz New 60"],["rehau_euro60","REHAU Euro-Design 60"],["rehau_ecosol60","REHAU Ecosol 60"],["rehau_ecosol70","REHAU Ecosol 70"],["rehau_grazio","REHAU Grazio 70"],["rehau_delight","REHAU Delight-Design 70"],["rehau_brillant","REHAU Brillant-Design 70"],["rehau_sib","REHAU Sib-Design 70"],["rehau_intelio","REHAU Intelio 80"],["rehau_synego","REHAU Synego 80"],["rehau_geneo","REHAU Geneo 86"]].forEach(([k,n])=>DEF[k]={...DEF.rehau,name:n});
 // Owner's 1400 - 88 + 14 + 6 reference applies only to the base REHAU preset.
@@ -394,6 +394,12 @@ if(!load("okna-sash-v4",0)){
  save("okna-cfg",cfg)
  save("okna-sash-v4",1)
 }
+function migrateDoor44(profiles){
+ for(const id of ["rleco","rl70"])if(Number(profiles[id]?.dFrame)===64)profiles[id].dFrame=44
+}
+if(!load("okna-door-v5",0)){
+ migrateDoor44(cfg);save("okna-cfg",cfg);save("okna-door-v5",1)
+}
 function saveCfg(){bump();save("okna-cfg",cfg)}
 let EDIT=null;
 function addOrder(w){if(EDIT!=null&&order[EDIT]){order[EDIT]=w;EDIT=null;renderOrder();renderForm();update();return}order.push(w);renderOrder()}
@@ -405,7 +411,7 @@ const sec=(t,side="l",w=0)=>({t,side,w,hb:0,tb:"fix"});
 const MAXS=20,secXs=(W,n,secs)=>{let fs=0,free=0;for(let i=0;i<n;i++){if(i<n-1&&secs[i].w>0)fs+=+secs[i].w;else free++}const auto=(W-fs)/Math.max(free,1),xs=[0];for(let i=0;i<n;i++)xs.push(xs[i]+(i<n-1&&secs[i].w>0?+secs[i].w:auto));xs[n]=W;return xs};
 // Confirmed shop requirement for both door profiles. Window overlap stays configurable.
 const DOOR_OVERLAP=7;
-const D0={cspKA:0,cspPart:"",kind:"window",W:1400,H:1400,qty:1,gl:"g2",n:2,secs:[sec("fix"),sec("tt","r"),sec("fix"),sec("tt","r")],T:0,Tt:"fix",dk:"entry",leaves:1,act:"r",side:"l",open:"out",thr:"alu",DT:0,P:0,aw:0,bW:1200,bH:1400,bSide:"r",HL:1400,HR:1000,dL:0,dR:0,gt:32,fb:"rz",lk:"multi",Pk:"s",his:"",vi:0,hi1:0,hi2:0,hi3:0,hi4:0,fk0:"s",fk1:"G",fk2:"G",fk3:"G",fk4:"G",gs:4,film:"",lam:"none",cOut:"Золотой дуб",cIn:"Золотой дуб"};
+const D0={floorGap:"",bThr:"pvc",grid:"off",gx:1,gy:1,tint:"white",cspKA:0,cspPart:"",kind:"window",W:1400,H:1400,qty:1,gl:"g2",n:2,secs:[sec("fix"),sec("tt","r"),sec("fix"),sec("tt","r")],T:0,Tt:"fix",dk:"entry",leaves:1,act:"r",side:"l",open:"out",thr:"alu",DT:0,P:0,aw:0,bW:1200,bH:1400,bSide:"r",HL:1400,HR:1000,dL:0,dR:0,gt:32,fb:"rz",lk:"multi",Pk:"s",his:"",vi:0,hi1:0,hi2:0,hi3:0,hi4:0,fk0:"s",fk1:"G",fk2:"G",fk3:"G",fk4:"G",gs:4,film:"",lam:"none",cOut:"Золотой дуб",cIn:"Золотой дуб"};
 function norm(w){const o={...D0,...w,secs:[...(w&&w.secs||[])]};while(o.secs.length<MAXS)o.secs.push(sec("fix"));o.secs=o.secs.slice(0,MAXS).map(s=>({...sec("fix"),...s}));if(!cfg[o.sys])o.sys=cur;return o}
 const PRESETS=[
  ["Глухое окно",{kind:"window",W:800,H:1200,n:1,secs:[sec("fix")]}],
@@ -447,16 +453,16 @@ function build0(win){
  const DG=(()=>{const hs=hisArr(win).map((v,k)=>({k,v})).filter(o=>o.v>0).sort((a,b)=>a.v-b.v),vi=Math.max(0,Math.round(+win.vi||0));return{on:hs.length>0||vi>0,hs,vi}})();
  const GT=+win.gt||32,BW=Math.round(c.bRebate-GT),add=(p,len,q,ang,note)=>{if(len>0)cuts.push({p,len:p==="sash"||p==="dsash"?+len.toFixed(2):Math.round(len),q,ang,note:p=="bead"?note+`, штапик ${BW} мм (${GT>=c.fMax?"тонкий":"толстый"})`:note,bw:p=="bead"?BW:0})};
  const steel=(len,q,note)=>add("steel",len-c.steelDed,q,"90/90",note);
- const fill=(lab,w,h,kind)=>{if(kind=="g"&&win.gl=="sand")kind="s";if(kind=="G")kind="g";w=Math.round(w);h=Math.round(h);if(w<80||h<80)err.push(`${lab}: слишком маленькое заполнение`);glass.push({lab,w,h,kind});add("bead",w+c.beadAdd,2,"45/45",`к ${kind=="s"?"сэндвичу":"стеклопакету"} ${lab}`);add("bead",h+c.beadAdd,2,"45/45",`к ${kind=="s"?"сэндвичу":"стеклопакету"} ${lab}`);gasket+=2*(w+h);if(kind=="s")panelArea+=w*h/1e6};
+ P.panes=[];const fill=(lab,w,h,kind,rect)=>{if(kind=="g"&&win.gl=="sand")kind="s";if(kind=="G")kind="g";w=Math.round(w);h=Math.round(h);if(w<80||h<80)err.push(`${lab}: слишком маленькое заполнение`);if(kind==="g"&&rect)P.panes.push(rect);glass.push({lab,w,h,kind});add("bead",w+c.beadAdd,2,"45/45",`к ${kind=="s"?"сэндвичу":"стеклопакету"} ${lab}`);add("bead",h+c.beadAdd,2,"45/45",`к ${kind=="s"?"сэндвичу":"стеклопакету"} ${lab}`);gasket+=2*(w+h);if(kind=="s")panelArea+=w*h/1e6};
  function frameBox(x0,y0,W,H,face,prof,thr,note){
-  P.frames.push({x:x0,y:y0,w:W,h:H,face,thr});add(prof,W+2*c.weld,thr=="alu"?1:2,"45/45",note+" гориз.");
+  P.frames.push({x:x0,y:y0,w:W,h:H,face,thr});add(prof,W+2*c.weld,thr=="alu"||thr=="none"?1:2,"45/45",note+" гориз.");
   if(thr=="alu"){const td=c.thrDed??10;add(prof,H-c.thrH+c.weld,2,"45/90",note+" верт. (порог под рамой, −"+c.thrH+" мм)");add("threshold",W-td,1,"90/90","порог под рамой, короче рамы на "+td+" мм");P.thr.push({x:x0,y:y0+H-c.thrH,w:W,h:c.thrH})}
-  else add(prof,H+2*c.weld,2,"45/45",note+" верт.");
-  steel(W,thr=="alu"?1:2,"в раму");steel(thr=="alu"?H-c.thrH:H,2,"в раму");gasket+=2*(W+H);
-  return{x:x0+face,y:y0+face,w:W-2*face,h:H-face-(thr=="alu"?c.thrH:face)}}
+  else if(thr=="none")add(prof,H+c.weld,2,"45/90",note+" верт. без порога");else add(prof,H+2*c.weld,2,"45/45",note+" верт.");
+  steel(W,thr=="alu"||thr=="none"?1:2,"в раму");steel(thr=="alu"?H-c.thrH:H,2,"в раму");gasket+=2*(W+H)-(thr=="none"?W:0);
+  return{x:x0+face,y:y0+face,w:W-2*face,h:H-face-(thr=="none"?0:thr=="alu"?c.thrH:face)}}
  function hbar(lx,y,lw,note,drag){P.bars.push({zone:"Фрамуга",x:lx,y:y-c.impostFace/2,w:lw,h:c.impostFace,drag});add("impost",lw+c.impostAdd,1,"90/90",note);steel(lw+c.impostAdd,1,"в "+note)}
  const FK=k=>k=="s"?"s":k=="G"?"G":"g",RK=k=>k=="s"||(k!="G"&&win.gl=="sand")?"s":"g";
- function fixed(lab,l,fk){fk=FK(fk);P.fix.push({...l,fk:RK(fk),ref:CTX});fill(lab,l.w+c.frameGlass,l.h+c.frameGlass,fk)}
+ function fixed(lab,l,fk){fk=FK(fk);P.fix.push({...l,fk:RK(fk),ref:CTX});fill(lab,l.w+c.frameGlass,l.h+c.frameGlass,fk,l)}
  function sash(lab,sx,sy,sw,sh,t,side,open,L,pan,fit,handle=true,fk,pinv){fk=FK(fk);
   const seat=win.kind==="door"||String(lab).startsWith("Д")?DOOR_OVERLAP:c.overlap;
   const allowance=L.p==="sash"?(c.sashWeld??c.weld):c.weld;
@@ -471,11 +477,11 @@ function build0(win){
     xs.forEach(x=>{add("impost",vh+c.impostAdd,1,"90/90",`верт. импост в створке ${lab}, ряд ${r+1}`);P.bars.push({zone:"Створка "+lab,vertical:true,x:x-IF/2,y:yTop+(et?0:IF/2),w:IF,h:vh,inner:1})});
     const xb=[fx0,...xs,fx1];
     for(let q=0;q<xb.length-1;q++){const el=q==0,er=q==xb.length-2,L0=el?sx:xb[q],R0=er?sx+sw:xb[q+1],B0=eb?sy+sh:yBot,T0=et?sy:yTop;
-     fill(`${lab} ряд ${r+1}${xb.length>2?"."+(q+1):""}`,R0-L0-(el?L.glassDed/2:IF/2)-(er?L.glassDed/2:IF/2),B0-T0-(eb?L.glassDed/2:IF/2)-(et?L.glassDed/2:IF/2),fk);
+     fill(`${lab} ряд ${r+1}${xb.length>2?"."+(q+1):""}`,R0-L0-(el?L.glassDed/2:IF/2)-(er?L.glassDed/2:IF/2),B0-T0-(eb?L.glassDed/2:IF/2)-(et?L.glassDed/2:IF/2),fk,{x:xb[q]+(el?0:IF/2),y:yTop+(et?0:IF/2),w:xb[q+1]-xb[q]-(el?0:IF/2)-(er?0:IF/2),h:vh});
      if(fk=="s")P.panels.push({x:xb[q]+(el?0:IF/2),y:yTop+(et?0:IF/2),w:xb[q+1]-xb[q]-(el?0:IF/2)-(er?0:IF/2),h:vh})}}}
-  else if(pan>0){const ih=sh-L.glassDed,ph=pan-L.glassDed/2-c.impostFace/2,gh=ih-ph-c.impostFace;fill(lab+(pinv?" низ":" верх"),gw,gh,pinv?"G":"g");fill(lab+(pinv?" верх":" низ"),gw,ph,win.Pk=="G"?"G":"s");
+  else if(pan>0){const ih=sh-L.glassDed,ph=pan-L.glassDed/2-c.impostFace/2,gh=ih-ph-c.impostFace;const mid=pinv?sy+pan:sy+sh-pan,rect=upper=>({x:sx+L.face,w:sw-2*L.face,y:upper?sy+L.face:mid+c.impostFace/2,h:(upper?mid-sy:sy+sh-mid)-L.face-c.impostFace/2});fill(lab+(pinv?" низ":" верх"),gw,gh,pinv?"G":"g",rect(!pinv));fill(lab+(pinv?" верх":" низ"),gw,ph,win.Pk=="G"?"G":"s",rect(pinv));
    const iw=sw-2*L.face;add("impost",iw+c.impostAdd,1,"90/90",`импост в створке ${lab}`);const iy=pinv?sy+pan:sy+sh-pan;P.hnd.push({x1:sx+L.face,y1:iy,x2:sx+sw-L.face,y2:iy,drag:{f:"P",right:win.kind==="door"&&win.leaves==2&&side==="r",inv:pinv,o:pinv?sy:sy+sh,sh}});P.bars.push({zone:win.kind==="door"&&win.leaves==2?(side==="l"?"Левая":"Правая"):"Створка "+lab,baseY:sy+sh,x:sx+L.face,y:iy-c.impostFace/2,w:iw,h:c.impostFace,inner:1});if(win.Pk!="G")P.panels.push(pinv?{x:sx+L.face,y:sy+L.face,w:iw,h:pan-c.impostFace/2-L.face}:{x:sx+L.face,y:iy+c.impostFace/2,w:iw,h:pan-c.impostFace/2-L.face})}
-  else fill(lab,gw,sh-L.glassDed,fk);
+  else fill(lab,gw,sh-L.glassDed,fk,{x:sx+L.face,y:sy+L.face,w:sw-2*L.face,h:sh-2*L.face});
   const fc=fit.k=="door"?(win.lk=="simple"?(c.fDoorS??6000):c.fDoor):fit.k=="pas"?c.fShtulp:reze(fit.k,sw,sh,c.axis,win.sys,win.fb,win.lk,win).rub+(fit.k=="wpas"?0:c.handle);
   fits.push({lab,sw:Math.round(sw),sh:Math.round(sh),...fit,cost:fc});P.sash.push({lab,x:sx,y:sy,w:sw,h:sh,t,side,open,face:L.face,handle,fk:pan>0||(L!==WL&&DG.on)?"g":RK(fk),ref:CTX})}
  const WL={face:c.sashFace,glassDed:c.sashGlass,p:"sash"},ov=c.overlap;
@@ -507,11 +513,15 @@ function build0(win){
    else{if(HL.length)err.push(`Секция ${lab}: горизонтальный импост слишком близко к краю или к другому импосту`);CTX={i};part(lab,sl,s.t,s.side,s.g)}}
   const ys=[...new Set(cy.map(v=>Math.round(v)))].sort((a,b)=>a-b);if(ys.length){const all=[y0,...ys,y0+H];for(let j=0;j<all.length-1;j++)dimsY.push([all[j],all[j+1]])}}
  function doorAt(x0,y0,W,H,d,pre){CTX={door:1};
-  const ent=d.dk=="entry",face=ent?c.dFrame:c.frameFace,thr=d.kind=="door"?d.thr:"pvc";
+  const ent=d.dk=="entry",face=ent?c.dFrame:c.frameFace,thr=d.kind=="door"?d.thr:(d.bThr??"pvc");
   const L=ent?{face:c.dSash,glassDed:c.dSashGlass,p:"dsash"}:WL,dov=DOOR_OVERLAP;
   const l=frameBox(x0,y0,W,H,face,ent?"dframe":"frame",thr,ent?"рама дверная":"рама");let ly=l.y,lh=l.h;
   if(d.DT>0){hbar(l.x,y0+d.DT,l.w,"импост фрамуги",{f:"DT",y0});fixed(pre+"фрамуга",{x:l.x,y:l.y,w:l.w,h:y0+d.DT-c.impostFace/2-l.y},d.DTg);ly=y0+d.DT+c.impostFace/2;lh=l.y+l.h-ly;dimsY.push([y0,y0+d.DT],[y0+d.DT,y0+H])}
-  const sy=ly-dov,sh=lh+2*dov,act=ent?{k:"door",d:"дверная: замок, петли, ручка",cost:c.fDoor}:wfit("tt"),t=ent?"turn":"tt";
+  if(!["none","alu","pvc"].includes(thr)){P.blocked=true;err.push("Выберите низ двери");return}
+  if(thr==="none"&&(!Number.isInteger(d.floorGap)||d.floorGap<0||lh+dov-d.floorGap<=2*L.face+80)){
+   P.blocked=true;err.push("Укажите допустимый зазор от пола до створки в целых мм");return
+  }
+  const sy=ly-dov,sh=lh+dov+(thr==="none"?-d.floorGap:dov),act=ent?{k:"door",d:"дверная: замок, петли, ручка",cost:c.fDoor}:wfit("tt"),t=ent?"turn":"tt";
   if(!d.DT)dimsY.push([sy,sy+sh]);
   if(d.leaves==1){dimsX.push([l.x-dov,l.x+l.w+dov]);sash(pre+"1",l.x-dov,sy,l.w+2*dov,sh,t,d.side,d.open,L,d.P,act,true,d.dg,d.Pinv==1||d.Pinv=="1")}
   else{const tot=l.w+2*dov+c.shtulpAdd,aw=Number(d.aw),wl=d.act=="l"?aw:tot-aw,wr=tot-wl,sx=l.x-dov;
@@ -603,7 +613,13 @@ function draw(svg,win,r,mini,size){
  const zz=mini||size?1:ZM.z,k=Math.min((Wp-pad.l-pad.r)/B.W,(Hp-pad.t-pad.b)/B.H)*zz,ox=pad.l+(Wp-pad.l-pad.r-B.W*k)/2+(mini||size?0:ZM.x),oy=pad.t+(Hp-pad.t-pad.b-B.H*k)/2+(mini||size?0:ZM.y);
  const X=v=>ox+v*k,Y=v=>oy+v*k,sw=mini?.8:1.4,hid="h"+(svg.id||Math.random().toString(36).slice(2));
  let g=`<defs><pattern id="${hid}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#eef1f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#7a8496" stroke-width="1"/></pattern><pattern id="${hid}n" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0H6M0 0V6" stroke="#5b6478" stroke-width=".6"/></pattern></defs>`;const pf=LAMHEX(win),hs=`url(#${hid})`,gf=x=>x=="s"?hs:"#d4ebf8";
- r.P.frames.forEach((f,fi)=>{g+=`<rect data-el="f${fi}" x="${X(f.x)}" y="${Y(f.y)}" width="${f.w*k}" height="${f.h*k}" fill="${pf}" stroke="#2b3040" stroke-width="${mini?1:2}"/><rect x="${X(f.x+f.face)}" y="${Y(f.y+f.face)}" width="${(f.w-2*f.face)*k}" height="${(f.h-f.face-(f.thr=="alu"?r.c.thrH:f.face))*k}" fill="#d4ebf8" stroke="#2b3040" stroke-width=".8"/>`});
+ r.P.frames.forEach((f,fi)=>{
+ if(f.thr==="none"){
+  const w=f.w*k,h=f.h*k,a=f.face*k
+  g+=`<path data-el="f${fi}" d="M${X(f.x)} ${Y(f.y+f.h)}v${-h}h${w}v${h}h${-a}v${a-h}h${2*a-w}v${h-a}Z" fill="${pf}" stroke="#2b3040"/>`
+  return
+ }
+ g+=`<rect data-el="f${fi}" x="${X(f.x)}" y="${Y(f.y)}" width="${f.w*k}" height="${f.h*k}" fill="${pf}" stroke="#2b3040" stroke-width="${mini?1:2}"/><rect x="${X(f.x+f.face)}" y="${Y(f.y+f.face)}" width="${(f.w-2*f.face)*k}" height="${(f.h-f.face-(f.thr=="none"?0:f.thr=="alu"?r.c.thrH:f.face))*k}" fill="#d4ebf8" stroke="#2b3040" stroke-width=".8"/>`});
  r.P.thr.forEach(t=>{g+=`<rect x="${X(t.x)}" y="${Y(t.y)}" width="${t.w*k}" height="${Math.max(t.h*k,2)}" fill="#5b6478"/>`});
  const live=!mini&&!size;r.P.bars.forEach((b,j)=>{if(b.inner)return;g+=`<rect data-el="b${j}" x="${X(b.x)}" y="${Y(b.y)}" width="${b.w*k}" height="${b.h*k}" fill="${pf}" stroke="#2b3040" stroke-width=".8"${live&&b.drag?` data-bi="${j}" class="drag ${b.drag.f=="v"?"dv":"dh"}"`:""}/>`});
  if(r.P.poly){const Q=r.P.poly,pts=a=>a.map(q=>X(q[0])+","+Y(q[1])).join(" ");g+=`<polygon points="${pts(Q.o)}" fill="${pf}" stroke="#2b3040" stroke-width="${mini?1:2}"/><polygon points="${pts(Q.i)}" fill="${gf(win.gl=="sand"?"s":"g")}" stroke="#2b3040" stroke-width=".8"/>`;
@@ -612,6 +628,13 @@ function draw(svg,win,r,mini,size){
 r.P.fix.forEach((f,j)=>{g+=`<rect data-el="x${j}" x="${X(f.x)}" y="${Y(f.y)}" width="${f.w*k}" height="${f.h*k}" fill="transparent"/>`;if(f.fk=="s")g+=`<rect x="${X(f.x)}" y="${Y(f.y)}" width="${f.w*k}" height="${f.h*k}" fill="${hs}" stroke="#2b3040" stroke-width=".8"/>`});if(!mini)r.P.fix.forEach(f=>{g+=`<text x="${X(f.x+f.w/2)}" y="${Y(f.y+f.h/2)+4}" text-anchor="middle" font-size="13" fill="#5b6478">глухая</text>`});
  r.P.sash.forEach((s,sj)=>{const x0=X(s.x),x1=X(s.x+s.w),y0=Y(s.y),y1=Y(s.y+s.h),f=s.face*k,mx=(x0+x1)/2,my=(y0+y1)/2;
   g+=`<rect data-el="s${sj}" x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${pf}" stroke="#2b3040" stroke-width="${sw}"/><rect data-el="s${sj}" x="${x0+f}" y="${y0+f}" width="${x1-x0-2*f}" height="${y1-y0-2*f}" fill="${gf(s.fk)}" stroke="#2b3040" stroke-width=".8"/>`+((win.xNet||win.xDnet)&&s.t!="fix"?`<rect x="${x0+f}" y="${y0+f}" width="${x1-x0-2*f}" height="${y1-y0-2*f}" fill="url(#${hid}n)" opacity=".7"/>`:"");});
+ const grid=layout(win);
+ if(grid.note)for(const p of r.P.panes||[]){
+  let path="";
+  for(let i=1;i<=grid.x;i++)path+="M"+X(p.x+p.w*i/(grid.x+1))+" "+Y(p.y)+"v"+p.h*k;
+  for(let i=1;i<=grid.y;i++)path+="M"+X(p.x)+" "+Y(p.y+p.h*i/(grid.y+1))+"h"+p.w*k;
+  g+=`<path class="shpros" pointer-events="none" stroke="${grid.color}" stroke-width="${mini?1:2.5}" fill="none" d="${path}"/>`
+ }
  r.P.panels.forEach(p=>{g+=`<rect x="${X(p.x)}" y="${Y(p.y)}" width="${p.w*k}" height="${p.h*k}" fill="url(#${hid})" stroke="#2b3040" stroke-width=".8"/>`});
  r.P.bars.filter(b=>b.inner).forEach(b=>{g+=`<rect x="${X(b.x)}" y="${Y(b.y)}" width="${b.w*k}" height="${b.h*k}" fill="${pf}" stroke="#2b3040" stroke-width=".8"/>`});
  r.P.sash.forEach((s,sj)=>{const x0=X(s.x),x1=X(s.x+s.w),y0=Y(s.y),y1=Y(s.y+s.h),mx=(x0+x1)/2,my=(y0+y1)/2;
@@ -637,7 +660,14 @@ r.P.fix.forEach((f,j)=>{g+=`<rect data-el="x${j}" x="${X(f.x)}" y="${Y(f.y)}" wi
  svg.innerHTML=g;if(live)svg._map={k,ox,oy}}
 
 const opt=(v,t,cv)=>`<option value="${v}"${String(cv)==String(v)?" selected":""}>${t}</option>`;
-const num=(k,t,min=0)=>`<div><label for="f_${k}">${t}</label><input id="f_${k}" type="number" min="${min}" data-f="${k}" value="${S[k]}"></div>`;
+function bottomLabel(w){
+ const t=w.kind==="door"?w.thr:w.bThr
+ return t==="none"?"без порога, зазор от пола "+Number(w.floorGap)+" мм":t==="alu"?"алюминиевый":"профиль ПВХ"
+}
+function bottomForm(key){
+ return sel(key,"Низ двери",[["alu","Алюминиевый порог"],["pvc","Профиль ПВХ, низ рамой"],["none","Без порога"]])+(S[key]==="none"?num("floorGap","Зазор от пола до створки, мм"):"")
+}
+const num=(k,t,min=0)=>`<div><label for="f_${k}">${t}</label><input id="f_${k}" type="number" min="${min}" data-f="${k}" value="${esc(String(S[k]))}"></div>`;
 const sel=(k,t,o)=>`<div><label for="f_${k}">${t}</label><select id="f_${k}" data-f="${k}">${o.map(([v,x])=>opt(v,x,S[k])).join("")}</select></div>`;
 const FOPT=[["","Как у изделия"],["G","Стеклопакет"],["s","Сэндвич"]];
 const exHtml=()=>{const L=EXTRAS.filter(e=>exOk(S,e[2]));return L.length?`<div class="grp"><b>Дополнительно</b> <span class="note">отметьте галочкой</span><div class="exs">${L.map(e=>`<label class="ex"><input type="checkbox" data-f="x_${e[0]}"${S["x_"+e[0]]?" checked":""}> ${e[1]}</label>`).join("")}</div></div>`:""};
@@ -652,7 +682,7 @@ function renderForm(){const K=S.kind;separateAxes();let h=`<h2>Изделие</h
  if(K=="window")h+=`<div class="grp"><b>Окно</b><div class="row3">${sel("n","Секций",[...Array(20)].map((_,i)=>[i+1,i+1]))}${num("T","Фрамуга, мм (0 нет)")}${sel("Tt","Фрамуга",[["fix","Глухая"],["tilt","Откидная"]])}</div>${S.T>0?sel("Tg","Заполнение фрамуги",[["","Как у изделия"],["G","Стеклопакет"],["s","Сэндвич"]]):""}</div>`+secHtml();
  if(K=="door")h+=`<div class="grp"><b>Дверь</b><div class="row2">${sel("dk","Вид",[["entry","Входная (дверной профиль)"],["balcony","Балконная (оконный профиль)"]])}${sel("leaves","Створок",[[1,"Одна"],[2,"Две, штульповая"]])}</div>
 <div class="row2">${S.leaves==1?sel("side","Петли",[["l","Слева (ручка справа)"],["r","Справа (ручка слева)"]]):sel("act","Активная створка",[["l","Левая"],["r","Правая"]])}${sel("open","Открывание",[["in","Внутрь"],["out","Наружу"]])}</div>
-<div class="row2">${sel("thr","Порог (низ двери)",[["alu","Алюминиевый порог"],["pvc","Профиль ПВХ, низ рамой"]])}</div><div class="note">До оси импоста от ${+S.Pinv===1?"верха":"низа"} каждой створки, мм · 0 — без импоста</div><div class="row2">${num("P",S.leaves==2?"Левая створка":"Створка")}${S.leaves==2?num("rightP","Правая створка"):""}</div>${S.dk=="entry"?`<div class="row2">${sel("lk","Замок",[["multi","Многозапорный"],["simple","Обычный (однозапорный)"]])}</div>`:""}
+<div class="row2">${bottomForm("thr")}</div><div class="note">До оси импоста от ${+S.Pinv===1?"верха":"низа"} каждой створки, мм · 0 — без импоста</div><div class="row2">${num("P",S.leaves==2?"Левая створка":"Створка")}${S.leaves==2?num("rightP","Правая створка"):""}</div>${S.dk=="entry"?`<div class="row2">${sel("lk","Замок",[["multi","Многозапорный"],["simple","Обычный (однозапорный)"]])}</div>`:""}
 <div class="row2">${sel("Pk","Под импостом",[["s","Сэндвич"],["G","Стеклопакет"]])}${sel("Pinv","Сэндвич в створке",[["0","Снизу, стекло сверху"],["1","Сверху, стекло снизу"]])}${sel("dg","Заполнение створки",[["","Как у изделия"],["G","Стеклопакет"],["s","Сэндвич"]])}</div>${dimpHtml()}
 <div class="row2">${num("DT","Фрамуга сверху, мм (0 нет)")}${S.DT>0?sel("DTg","Заполнение фрамуги",[["","Как у изделия"],["G","Стеклопакет"],["s","Сэндвич"]]):""}${S.leaves==2?num("aw","Готовая активная створка, мм (обязательно, без наплава на сварку)"):""}</div></div>`;
  if(K==="door"&&S.dk==="balcony"&&S.leaves==2&&S.fb==="rz"){
@@ -665,9 +695,12 @@ function renderForm(){const K=S.kind;separateAxes();let h=`<h2>Изделие</h
    ])+'</div><p class="note">KA измеряют по схеме на стр. 45. Проверьте его заново после изменения геометрии.</p></div>'
  }
  if(K=="shape")h+=`<div class="grp"><b>Фигурное окно</b><p class="note" style="margin-top:4px">Тяните синие точки на чертеже: углы и бока двигаются.</p><div class="row2">${num("HL","Высота слева, мм",200)}${num("HR","Высота справа, мм",200)}</div><div class="row2">${num("dL","Верх: отступ слева, мм")}${num("dR","Верх: отступ справа, мм")}</div><p class="note">Скос — разные высоты. Трапеция — отступы сверху. Треугольник — отступы в сумме равны ширине низа.</p><div class="row3">${num("sb","Створка снизу: высота, мм (0 — глухое)")}${+S.sb>0?sel("st","Открывание створки",[["tt","Поворотно-откидная"],["turn","Поворотная"],["tilt","Откидная"]])+sel("side","Петли",[["l","Слева (ручка справа)"],["r","Справа (ручка слева)"]]):""}</div><p class="note">Створка ставится в нижнюю прямоугольную часть под импостом; возможна при вертикальных боках (скос).</p></div>`;
- if(K=="balcony")h+=`<div class="grp"><b>Дверь</b><div class="row2">${sel("side","Петли двери",[["l","Слева (ручка справа)"],["r","Справа (ручка слева)"]])}${num("P","Сэндвич снизу, мм")}</div></div><div class="grp"><b>Окно рядом</b><div class="row3">${num("bW","Ширина, мм",300)}${num("bH","Высота, мм",300)}${sel("bSide","Окно",[["l","Слева"],["r","Справа"]])}</div>${sel("n","Секций окна",[...Array(20)].map((_,i)=>[i+1,i+1]))}</div>`+secHtml();
+ if(K=="balcony")h+=`<div class="grp"><b>Дверь</b><div class="row2">${bottomForm("bThr")}</div><div class="row2">${sel("side","Петли двери",[["l","Слева (ручка справа)"],["r","Справа (ручка слева)"]])}${num("P","Сэндвич снизу, мм")}</div></div><div class="grp"><b>Окно рядом</b><div class="row3">${num("bW","Ширина, мм",300)}${num("bH","Высота, мм",300)}${sel("bSide","Окно",[["l","Слева"],["r","Справа"]])}</div>${sel("n","Секций окна",[...Array(20)].map((_,i)=>[i+1,i+1]))}</div>`+secHtml();
+ if(K!=="shape"&&S.gl!=="glass")h+=`<div class="grp"><b>Раскладка в стеклопакетах</b>${sel("grid","Рисунок",[["off","Без раскладки"],["cross","Крест · 4 поля"],["nine","Сетка · 9 полей"],["vertical","Три вертикальных поля"],["custom","Своя раскладка"]])}
+ ${S.grid==="custom"?["gx","gy"].map((key,i)=>`<label>${i?"Горизонтальные":"Вертикальные"} планки</label><div style="display:flex"><button type="button" class="btn" data-step="-1" data-grid="${key}">−</button><input type="number" min="0" max="12" data-f="${key}" value="${layout(S)[i?"y":"x"]}"><button type="button" class="btn" data-step="1" data-grid="${key}">+</button></div>`).join(""):""}
+ ${S.grid!=="off"?sel("tint","Цвет",[["white","Белый"],["gold","Золото"],["dark","Антрацит"]])+"<p class=note>На все прямоугольные стеклопакеты изделия. До 12 планок в каждом направлении. Доплата не включена.</p>":""}</div>`;
  h+=exHtml();h+=EDIT!=null?`<div class="btns"><button class="btn" type="button" id="add">Сохранить изменения (позиция ${EDIT+1})</button><button class="btn ghost" type="button" id="addCancel">Отменить правку</button></div>`:`<div class="btns"><button class="btn" type="button" id="add">Добавить в заказ</button></div>`;$("f").innerHTML=h;if($("addQuick"))$("addQuick").textContent=EDIT==null?"＋ В заказ":"Сохранить изменения";if($("addCancel"))$("addCancel").onclick=()=>{EDIT=null;renderForm()};
- if(!$("f").dataset.acts){$("f").dataset.acts=1;$("f").addEventListener("click",e=>{const btn=e.target.closest("[data-act]");if(btn)secAct(btn.dataset.act,+btn.dataset.i)})}
+ if(!$("f").dataset.acts){$("f").dataset.acts=1;$("f").addEventListener("click",e=>{const b=e.target.closest("[data-grid]");if(b){const k=b.dataset.grid;S[k]=Math.max(0,Math.min(12,+S[k]+Number(b.dataset.step)));renderForm();updateSoon();return}const btn=e.target.closest("[data-act]");if(btn)secAct(btn.dataset.act,+btn.dataset.i)})}
  $("add").onclick=()=>{if(!Number.isInteger(S.qty)||S.qty<1||S.qty>20000){$("cap").textContent="Укажите целое количество от 1 до 20 000";$("f_qty").focus();return}const er=build(norm(JSON.parse(JSON.stringify({...S,sys:cur})))).err[0];if(er){$("add").textContent="Проверьте конструкцию";$("cap").textContent=er;setTimeout(()=>{const b=$("add");if(b&&b.textContent=="Проверьте конструкцию")b.textContent=EDIT==null?"Добавить в заказ":"Сохранить изменения"},2500);return}addOrder(norm(JSON.parse(JSON.stringify({...S,sys:cur}))));$("add").textContent="Добавлено ✓";setTimeout(()=>{const b=$("add");if(b&&b.textContent=="Проверьте конструкцию")b.textContent=EDIT==null?"Добавить в заказ":"Сохранить изменения"},1200)}}
 
 const FILMS=[["","Обычное стекло"],["energy","Энергосберегающее (И-стекло)"],["multi","Мультифункциональное"],["tripl","Триплекс"],["tint","Тонированное"],["mat","Матовое"],["temp","Закалённое"],["arm","С бронеплёнкой"]],FILMP={energy:"gEnergy",multi:"gMulti",tripl:"gTripl",tint:"gTint",mat:"gMat",temp:"gTemp",arm:"gArm"};
@@ -679,6 +712,12 @@ ${on?`<div class="row3">${[...Array(n+1)].map((_,r)=>sel("fk"+r,r==0?"Низ: з
 const fillSel=()=>{const c=cfg[cur],v=S.gl+"|"+(+S.gt||32);return`<div><label for="f_fill">Заполнение</label><select id="f_fill" data-f="fill">${FILLS.map(([g,o])=>`<optgroup label="${g}">${o.map(([k,t])=>{const n=+k.split("|")[1],ok=k.startsWith("glass")||(n>=c.fMin&&n<=c.fMax);return`<option value="${k}"${k==v?" selected":""}${ok?"":" disabled"}>${t}${ok?"":" — не входит в профиль"}</option>`}).join("")}</optgroup>`).join("")}</select></div>`};
 const GFORM=w=>{const t=+w.gt||32,g=+w.gs||4;if(w.gl=="glass")return`стекло ${t} мм`;const f=w.gl=="g1"?(t==24?"4-16-4":t==32?"4-24-4":"4-32-4"):(t==24?"4-6-4-6-4":t==32?"4-10-4-10-4":"4-14-4-14-4");return f.replace(/^4/,String(g))};
 const GUN=w=>w.gl!="sand"&&((w.gl!="glass"&&(+w.gs||4)!=4)||!!w.film),GUNT=w=>[(+w.gs||4)!=4?"стекло "+(+w.gs)+" мм":"",w.film?(FILMS.find(f=>f[0]==w.film)||["",""])[1].toLowerCase():""].filter(Boolean).join(", ");
+function layout(w){
+ const limit=n=>Math.min(12,Math.max(0,Math.trunc(+n||0)))
+ const [x,y]=new Map([["cross",[1,1]],["nine",[2,2]],["vertical",[2,0]],["custom",[limit(w.gx),limit(w.gy)]]]).get(w.grid)||[0,0]
+ const dark=w.tint==="dark",gold=w.tint==="gold"
+ return {x,y,color:dark?"#343b46":gold?"#c99839":"#fff",note:w.kind!=="shape"&&w.gl!=="glass"&&(x||y)?"Шпросы В×Г "+x+"×"+y+" · "+(dark?"антрацит":gold?"золото":"белые"):""}
+}
 const GLN=w=>w.gl=="glass"?"Стекло "+(+w.gt||4)+" мм"+(w.film?", "+GUNT(w):""):(w.gl=="sand"?"Сэндвич-панель":w.gl=="g1"?"Стеклопакет 1-камерный":"Стеклопакет 2-камерный")+" "+(+w.gt||32)+" мм"+(w.gl!="sand"?" ("+GFORM(w)+")":"")+(GUN(w)?", "+GUNT(w):"");
 const GLH=w=>GUN(w)?`<b style="color:#c0392b">${esc(GLN(w))} — НЕСТАНДАРТНЫЙ</b>`:esc(GLN(w));
 const LAMT=w=>({out:", ламинация снаружи: "+w.cOut,in:", ламинация внутри: "+w.cIn,both:", ламинация снаружи: "+w.cOut+", внутри: "+w.cIn})[w.lam]||"";
@@ -718,7 +757,7 @@ function computeBins(){if(order.some(w=>build(w).P.blocked))return [];const bins
   it.forEach(p=>{if(p.len>L){bars.push({used:p.len,pcs:[p],over:1});return}let bb=null,best=1e9;for(const x of bars){if(x.over)continue;const rest=L-x.used-p.len-(x.pcs.length?kf:0);if(rest>=0&&rest<best){best=rest;bb=x}}if(!bb){bb={used:0,pcs:[]};bars.push(bb)}bb.used+=p.len+(bb.pcs.length?kf:0);bb.pcs.push(p)});
   const net=it.reduce((a,p)=>a+p.len,0);return{...b,L,bars,waste:bars.length?(1-net/(bars.length*L))*100:0}});
  return out}
-function optimize(){if(order.some(w=>build(w).P.blocked)){$("opt").textContent="Раскрой остановлен. Уточните ширину активной створки в заказе.";return}const out=computeBins();
+function optimize(){if(order.some(w=>build(w).P.blocked)){$("opt").textContent="Раскрой остановлен. Проверьте параметры двери в заказе.";return}const out=computeBins();
  $("opt").innerHTML=out.length?out.map(o=>`<div class="prof"><h3>${esc(cfg[o.sys].name)} · ${o.n||PN[o.p]} <span>${o.bars.length} хлыст. по ${o.L} мм · отход ${o.waste.toFixed(1)}%</span></h3><div class="bars">${o.bars.map(b=>`<div class="bar">${b.pcs.map(p=>`<i style="width:${Math.min(100,p.len/o.L*100)}%" title="${p.len} мм, изделие ${p.lab}">${p.len}</i>`).join("")}</div>`).join("")}</div></div>`).join(""):`<p class="note">Добавьте изделия в заказ, и здесь появится раскрой по хлыстам.</p>`}
 
 function renderOrder(){let tot=0;const rows=order.map((w,i)=>{const r=build(w);tot+=r.price*w.qty;return`<tr data-row="${i}"${w.off?' class="off"':""}><td class="n"><input type="checkbox" data-on="${i}"${w.off?"":" checked"} title="Включить в документы" aria-label="Позиция ${i+1} в документах"> ${i+1}</td><td class="thumb">${tpic(w,r)}</td><td>${esc(cfg[w.sys].name)}</td><td>${PNAME(w)}</td><td class="n">${SIZE(w)}</td><td class="n"><div class="qtyControls"><button type="button" class="mini" data-step="-1" aria-label="Уменьшить количество в позиции ${i+1}" ${w.qty<=1?"disabled":""}>−</button><input type="number" inputmode="numeric" min="1" max="20000" step="1" aria-label="Количество в позиции ${i+1}" data-qty="${i}" value="${Number(w.qty)}"><button type="button" class="mini" data-step="1" aria-label="Увеличить количество в позиции ${i+1}" ${w.qty>=20000?"disabled":""}>+</button></div></td><td class="n">${r.P.blocked?"Уточните ширину":rub(r.price*w.qty)}</td><td style="white-space:nowrap"><button class="del" data-edit="${i}" type="button" style="margin-right:6px">Изменить</button><button class="del" data-del="${i}" type="button">Убрать</button></td></tr>`}).join("");
@@ -812,13 +851,13 @@ svgEl.addEventListener("pointermove",e=>{const m=svgEl._map;if(!drag||!m)return;
  document.querySelector(".zoom").addEventListener("click",e=>{const b=e.target.closest("[data-z]");if(!b)return;const v=b.dataset.z;setZ(v=="+"?ZM.z*1.25:v=="-"?ZM.z/1.25:1)});
  svgEl.addEventListener("wheel",e=>{if(!e.ctrlKey&&ZM.z==1)return;e.preventDefault();setZ(ZM.z*(e.deltaY<0?1.15:1/1.15))},{passive:false});}
 const endDrag=e=>{const d=drag;drag=null;if(d&&d.f=="sz"&&window.showPop&&e&&e.type=="pointerup"){const x=e.clientX,y=e.clientY;setTimeout(()=>window.showPop(d.k=="bW"||d.k=="bH"?"f1":"f0",x,y),80)}};svgEl.addEventListener("pointerup",endDrag);svgEl.addEventListener("pointercancel",endDrag);
-const RERENDER=["Pinv","cspKA","kind","n","leaves","dk","lam","T","DT","sb","gl","gt","gs","film","fill","vi","his"];
-const onF=e=>{const t=e.target;if(t.dataset.f){const k=t.dataset.f;if(k==="cspKA")S.cspPart="";S[k]=t.type=="checkbox"?(t.checked?1:0):t.type=="number"||["n","leaves","gt"].includes(k)?Math.min(Math.max(+t.value||0,0),20000):t.value;if(k=="fill"){const p=String(S.fill).split("|");S.gl=p[0];S.gt=+p[1]||32;delete S.fill}if(RERENDER.includes(k)&&e.type=="change"){if(k=="kind"&&S.kind!="window")S.T=0;renderForm()}updateSoon()}
+const RERENDER=["thr","bThr","grid","Pinv","cspKA","kind","n","leaves","dk","lam","T","DT","sb","gl","gt","gs","film","fill","vi","his"];
+const onF=e=>{const t=e.target;if(t.dataset.f){const k=t.dataset.f;if(k==="cspKA")S.cspPart="";S[k]=k==="floorGap"&&t.value===""?"":t.type=="checkbox"?(t.checked?1:0):t.type=="number"||["n","leaves","gt"].includes(k)?Math.min(Math.max(+t.value||0,0),20000):t.value;if(k==="gx"||k==="gy"){S[k]=Math.min(12,Math.trunc(S[k]));t.value=S[k]}if(k=="fill"){const p=String(S.fill).split("|");S.gl=p[0];S.gt=+p[1]||32;delete S.fill}if(RERENDER.includes(k)&&e.type=="change"){if(k=="kind"&&S.kind!="window")S.T=0;renderForm()}updateSoon()}
  else if(t.dataset.i!=null){const i=+t.dataset.i,k=t.dataset.k;S.secs[i][k]=k=="w"||k=="hb"?Math.min(Math.max(+t.value||0,0),20000):t.value;updateSoon()}};
 $("f").addEventListener("input",onF);$("f").addEventListener("change",onF);$("f").addEventListener("submit",e=>e.preventDefault());
 $("addQuick").onclick=()=>{const b=$("add"),n0=order.length,ed=EDIT!=null;if(b)b.click();const q=$("addQuick"),ok=ed?EDIT==null:order.length>n0;q.textContent=ok?(ed?"Сохранено ✓":"Добавлено ✓"):"Проверьте размеры";setTimeout(()=>{q.textContent=EDIT==null?"＋ В заказ":"Сохранить изменения"},1300)};
 $("f").addEventListener("click",e=>{const b=e.target.closest("[data-addhi],[data-addvi],[data-clrimp]");if(!b)return;
- if(b.dataset.addhi){const a=hisArr(S).sort((x,y)=>x-y),top=(+S.H||2100)-(+S.DT||0)-(S.thr=="alu"?20:0);a.push(a.length?gapMid(a,0,top):Math.min(900,Math.round(top/2/10)*10));S.his=a.sort((x,y)=>x-y).join(" ")}
+ if(b.dataset.addhi){const a=hisArr(S).sort((x,y)=>x-y),top=(+S.H||2100)-(+S.DT||0)-(S.thr==="alu"?cfg[S.sys].thrH:S.thr==="none"?+S.floorGap||0:S.dk==="entry"?cfg[S.sys].dFrame:cfg[S.sys].frameFace);a.push(a.length?gapMid(a,0,top):Math.min(900,Math.round(top/2/10)*10));S.his=a.sort((x,y)=>x-y).join(" ")}
  else if(b.dataset.addvi)S.vi=(+S.vi||0)+1;else{S.his="";S.vi=0;S.hi1=S.hi2=S.hi3=S.hi4=0}
  renderForm();update()});
 $("cat").onclick=e=>{const b=e.target.closest("button[data-p]");if(!b)return;presetIdx=+b.dataset.p;S=norm({sys:cur,qty:S.qty,gl:S.gl,fb:S.fb,...JSON.parse(JSON.stringify(PRESETS[presetIdx][1]))});[...$("cat").children].forEach((x,i)=>x.setAttribute("aria-pressed",i==presetIdx));EDIT=null;renderForm();update();document.querySelectorAll(".mn[open]").forEach(d=>d.open=false)};
@@ -909,7 +948,7 @@ function clientDoc(){const sp=specTable(),days=termV("days",14),val=termV("valid
  const logo=META.logo&&/^data:image\//.test(META.logo)?`<img src="${META.logo}" alt="">`:"";
  const top=`<div class="kp-top"><div>${logo}</div><div style="text-align:right"><div class="kp-co">${esc(META.co||"")}</div><div class="mut">${META.cophone?"тел. "+esc(META.cophone)+" · ":""}г. ${city()}</div></div></div>`;
  const items=order.map((w,i)=>{const r=build(w),row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
-  const rows=row("Размер",SIZE(w)+" мм")+row("Профиль",esc(r.c.name))+row("Заполнение",GLH(w))+row("Ламинация",LAMTXT(w))+(w.kind!="shape"||+w.sb>0?row("Фурнитура",(FB[w.fb]||FB.rz).n):"")+row("Открывание",descr(r))+((w.kind=="door"||w.kind=="balcony")?row("Порог",w.thr=="pvc"?"профиль ПВХ":"алюминиевый"):"")+(w.kind=="door"&&w.dk=="entry"?row("Замок",w.lk=="simple"?"обычный (однозапорный)":"многозапорный 35/92"):"")+(exList(w).length?row("Дополнительно",exList(w).map(e=>e[1]).join(", ")):"");
+  const rows=row("Размер",SIZE(w)+" мм")+row("Профиль",esc(r.c.name))+row("Заполнение",GLH(w)+(r.glass.some(g=>g.kind==="g")?" "+layout(w).note:""))+row("Ламинация",LAMTXT(w))+(w.kind!="shape"||+w.sb>0?row("Фурнитура",(FB[w.fb]||FB.rz).n):"")+row("Открывание",descr(r))+((w.kind=="door"||w.kind=="balcony")?row("Порог",bottomLabel(w)):"")+(w.kind=="door"&&w.dk=="entry"?row("Замок",w.lk=="simple"?"обычный (однозапорный)":"многозапорный 35/92"):"")+(exList(w).length?row("Дополнительно",exList(w).map(e=>e[1]).join(", ")):"");
   return`<div class="kp-it">${pic(w,r)}<div><h2>${i+1}. ${PNAME1(w)}</h2><table>${rows}</table></div><div class="kp-pr"><span class="mut">Цена за шт.</span><div>${rub(r.price)}</div><span class="mut" style="margin-top:8px">${w.qty} шт., сумма</span><b>${rub(r.price*w.qty)}</b></div></div>`}).join("");
  const sum=`<div class="kp-sum">${adj?`<div><span>Итого по расчёту</span><span>${rub(sp.calc)}</span></div><div><span>${adj<0?"Скидка":"Корректировка цены"}</span><span>${adj<0?"−":"+"}${rub(Math.abs(adj))}</span></div>`:""}<div><span>Изделий</span><span>${sp.qty} шт.</span></div>${SVC().map(s=>`<div><span>${s[0]}</span><span>${s[1]?rub(s[1]):"по факту"}</span></div>`).join("")}<div class="big"><span>Итого</span><span>${rub(sp.tot)}</span></div><div class="mut" style="justify-content:flex-end;font-size:12px">${words(sp.tot)}</div></div>`;
  const cond=`<h2>Условия</h2><ul class="kp-cond"><li>Срок изготовления: ${days} ${pl(days,["рабочий день","рабочих дня","рабочих дней"])} после предоплаты.</li><li>Оплата: предоплата ${prePay(sp.tot).txt}, остаток перед передачей изделий.</li><li>Гарантия: ${war} ${pl(war,["год","года","лет"])}.</li><li>${META.svM?"Установка включена в заказ"+(META.svMs?"":" (стоимость по факту)")+". Монтаж по ГОСТ 30971-2012.":META.mount?"Монтаж по ГОСТ 30971-2012 — по отдельному расчёту.":"Монтаж в стоимость не входит."}</li><li>Предложение действительно ${val} ${pl(val,["день","дня","дней"])} с ${td()}.</li><li>Чертежи — вид изнутри помещения.</li></ul>`;
@@ -936,10 +975,10 @@ function actDoc(){const sp=specTable(),no=esc(META.no||"____"),ln=`<div style="b
 <p>1. Всего передано ${sp.qty} ${pl(sp.qty,["изделие","изделия","изделий"])} на сумму ${rub(sp.tot)} (${words(sp.tot)}).<br>2. Заказчик осмотрел изделия в присутствии Исполнителя. Количество, размеры, комплектность и внешний вид соответствуют Спецификации к договору${""}, за исключением замечаний, указанных ниже.<br>3. Оплата по договору произведена: ☐ полностью ☐ частично, остаток ________________ руб.<br>4. С момента подписания акта риск случайной гибели или повреждения изделий переходит к Заказчику. Гарантийный срок исчисляется с даты подписания акта.</p>
 <p><b>Замечания Заказчика</b> (если нет — написать «нет»):</p>${ln}${ln}${ln}
 ${sign("Сдал (Исполнитель)","Принял (Заказчик)")}</body></html>`}
-function shopDoc(){if(order.some(w=>build(w).P.blocked))return "<p>Раскрой остановлен. Уточните ширину активной створки.</p>";const items=order.map((w,i)=>{const r=build(w);const cuts=r.cuts.map(x=>`<tr><td>${PN[x.p]}</td><td class="n">${x.len}</td><td class="n">${x.q*w.qty}</td><td class="n">${x.ang}</td><td class="mut">${esc(x.note)}</td></tr>`).join("");
+function shopDoc(){if(order.some(w=>build(w).P.blocked))return "<p>Раскрой остановлен. Проверьте параметры двери.</p>";const items=order.map((w,i)=>{const r=build(w);const cuts=r.cuts.map(x=>`<tr><td>${PN[x.p]}</td><td class="n">${x.len}</td><td class="n">${x.q*w.qty}</td><td class="n">${x.ang}</td><td class="mut">${esc(x.note)}</td></tr>`).join("");
   const gl=r.glass.map(g=>`<tr><td>${g.kind=="s"?"Сэндвич "+(+w.gt||32)+" мм":GLH(w)} ${esc(g.lab)}</td><td class="n">${g.w} × ${g.h}</td><td class="n">${w.qty}</td></tr>`).join("");
   const ft=r.fits.map(f=>{const z=reze(f.k,f.sw,f.sh,r.c.axis,w.sys,w.fb,w.lk,w);return`<tr><td>${esc(f.lab)}: ${f.d}, створка ${f.sw} × ${f.sh}</td><td>${z.it.map(t=>esc(String(t).replace(/\s—\s[\d\s]+₽/g,""))).join("; ")}${z.warn.length?`<br><b style="color:#b42318">${esc(z.warn.join("; "))}</b>`:""}</td></tr>`}).join("");
-  return`<div class="item" style="display:block"><h2 style="margin-top:0">Изделие ${i+1}: ${PNAME(w)}, ${SIZE(w)} мм, ${w.qty} шт · ${esc(r.c.name)}</h2>${exList(w).length?`<p><b>Дополнительно:</b> ${exList(w).map(e=>e[1]).join(", ")}</p>`:""}${pic(w,r)}${w.kind==="door"?`<p>Готовые створки слева направо, мм: ${r.P.sash.map(s=>s.w+" × "+s.h).join(" / ")}. Посадка створки на раму с каждой стороны ${DOOR_OVERLAP} мм. Наплав на сварку створки ${w.dk==="entry"?r.c.weld:(r.c.sashWeld??r.c.weld)} мм на торец.${w.leaves==2?" Перехлёст створок "+r.c.shtulpAdd+" мм. Вычет по длине штульпа "+r.c.shtulpDed+" мм.":""}</p>`:""}<table><tr><th>Профиль</th><th class="n">Длина, мм</th><th class="n">Шт</th><th class="n">Угол</th><th>Примечание</th></tr>${cuts}</table>${r.P.bars.length?"<h3>Оси импостов, мм</h3>"+levelTable(r):""}<table><tr><th>Заполнение</th><th class="n">Ш × В, мм</th><th class="n">Шт</th></tr>${gl}</table>${ft?`<table><tr><th>Створка</th><th>Фурнитура</th></tr>${ft}</table>`:""}</div>`}).join("");
+  return`<div class="item" style="display:block"><h2 style="margin-top:0">Изделие ${i+1}: ${PNAME(w)}, ${SIZE(w)} мм, ${w.qty} шт · ${esc(r.c.name)}</h2>${exList(w).length?`<p><b>Дополнительно:</b> ${exList(w).map(e=>e[1]).join(", ")}</p>`:""}${pic(w,r)}${["door","balcony"].includes(w.kind)?"<p>Низ двери — "+bottomLabel(w)+"</p>":""}${r.glass.some(g=>g.kind==="g")?layout(w).note:""}${w.kind==="door"?`<p>Готовые створки слева направо, мм: ${r.P.sash.map(s=>s.w+" × "+s.h).join(" / ")}. Посадка створки на раму ${w.thr==="none"?"сверху и по бокам":"с каждой стороны"} ${DOOR_OVERLAP} мм. Наплав на сварку створки ${w.dk==="entry"?r.c.weld:(r.c.sashWeld??r.c.weld)} мм на торец.${w.leaves==2?" Перехлёст створок "+r.c.shtulpAdd+" мм. Вычет по длине штульпа "+r.c.shtulpDed+" мм.":""}</p>`:""}<table><tr><th>Профиль</th><th class="n">Длина, мм</th><th class="n">Шт</th><th class="n">Угол</th><th>Примечание</th></tr>${cuts}</table>${r.P.bars.length?"<h3>Оси импостов, мм</h3>"+levelTable(r):""}<table><tr><th>Заполнение</th><th class="n">Ш × В, мм</th><th class="n">Шт</th></tr>${gl}</table>${ft?`<table><tr><th>Створка</th><th>Фурнитура</th></tr>${ft}</table>`:""}</div>`}).join("");
  const bins=computeBins().map(o=>`<h2>${esc(cfg[o.sys].name)} · ${o.n||PN[o.p]}: ${o.bars.length} хлыст. по ${o.L} мм, отход ${o.waste.toFixed(1)}%</h2>${o.bars.map((b,j)=>`<div class="bar">Хлыст ${j+1}: ${b.pcs.map(p=>p.len+" (изд."+p.lab+")").join(" + ")} — остаток ${Math.max(0,mmLevel(o.L-b.used))} мм${b.over?" ⚠ длиннее хлыста":""}</div>`).join("")}`).join("");
  return head(`Цех ${META.no||""}`)+`<h1>Задание в цех</h1><p>Заказ № <b>${esc(META.no||"")}</b> от ${td()}</p>${items}<h2 style="font-size:20px;border-top:2px solid #111;padding-top:12px">Раскрой по хлыстам</h2>${bins}</body></html>`}
 const fname=(a)=>(a.replace(/[^0-9A-Za-zА-Яа-яЁё _.-]/g," ").replace(/\s+/g," ").trim()||"zakaz")+".html";
@@ -997,7 +1036,7 @@ function buyDoc(inst){const M=new Map(),add=(g,key,o,q,sum)=>{const k=g+"|"+key;
 <h2>Крепёж и расходники для производства</h2><table><tr><th>Материал</th><th class="n">Кол-во</th><th class="n">Сумма</th></tr>${hw}</table>${mt}
 <p class="tot">Ориентировочно на закупку: ${rub(tot)}</p><p class="mut">Количество считано по нормам из настроек профиля, их можно изменить. Штапик и уплотнитель — без запаса на обрезки. Цены монтажных материалов ориентировочные. Шаг крепежа по ГОСТ 30971-2012 для белого ПВХ — не больше 700 мм, от угла 150–180 мм; сверяйте с РД на монтаж.</p></body></html>`}
 const ONLY=f=>function(...a){const all=order;order=all.filter(w=>!w.off);try{return f.apply(this,a)}finally{order=all}};clientDoc=ONLY(clientDoc);contractDoc=ONLY(contractDoc);actDoc=ONLY(actDoc);shopDoc=ONLY(shopDoc);buyDoc=ONLY(buyDoc);
-function glassList(){const m=new Map();order.forEach((w,i)=>{if(w.off)return;const r=build(w);r.glass.forEach(g=>{if(g.kind=="s")return;const n=GLN(w),k=n+"|"+g.w+"x"+g.h+"|"+(g.a?1:0);const o=m.get(k)||{n,w:g.w,h:g.h,q:0,a:(g.a||g.w*g.h)/1e6,pos:[],odd:GUN(w),sh:!!g.a,sf:GFORM(w)+(w.film=="energy"?"И":""),note:[w.film&&w.film!="energy"?(FILMS.find(f=>f[0]==w.film)||["",""])[1].toLowerCase():"",GUN(w)?"НЕСТАНДАРТНЫЙ":"",g.a?"фигурный, по шаблону":""].filter(Boolean).join(", ")};o.q+=w.qty;if(!o.pos.includes(i+1))o.pos.push(i+1);m.set(k,o)})});return[...m.values()]}
+function glassList(){const m=new Map();order.forEach((w,i)=>{if(w.off)return;const r=build(w);r.glass.forEach(g=>{if(g.kind=="s")return;const n=GLN(w),k=layout(w).note+"|"+n+"|"+g.w+"x"+g.h+"|"+(g.a?1:0);const o=m.get(k)||{n,w:g.w,h:g.h,q:0,a:(g.a||g.w*g.h)/1e6,pos:[],odd:GUN(w),sh:!!g.a,sf:GFORM(w)+(w.film=="energy"?"И":""),note:[layout(w).note,w.film&&w.film!="energy"?(FILMS.find(f=>f[0]==w.film)||["",""])[1].toLowerCase():"",GUN(w)?"НЕСТАНДАРТНЫЙ":"",g.a?"фигурный, по шаблону":""].filter(Boolean).join(", ")};o.q+=w.qty;if(!o.pos.includes(i+1))o.pos.push(i+1);m.set(k,o)})});return[...m.values()]}
 function glassDoc(){const L=glassList(),tq=L.reduce((a,g)=>a+g.q,0),ta=L.reduce((a,g)=>a+g.a*g.q,0);return head("Заказ стеклопакетов "+(META.no||""))+`<h1>Заказ стеклопакетов${META.no?" № "+esc(META.no):""}</h1><p>от ${td()} · ${esc(META.co||"")}${META.cophone?", тел. "+esc(META.cophone):""}</p><table><tr><th class="n">№</th><th>Формула</th><th class="n">Ширина × высота, мм</th><th class="n">Кол-во</th><th class="n">Площадь, м²</th><th>Маркировка</th><th>Примечание</th></tr>${L.map((g,j)=>`<tr${g.odd?' style="background:#fdecea"':""}><td class="n">${j+1}</td><td>${g.odd?`<b style="color:#c0392b">${esc(g.sf)}</b>`:esc(g.sf)}</td><td class="n">${g.w} × ${g.h}</td><td class="n">${g.q}</td><td class="n">${(g.a*g.q).toFixed(2)}</td><td>${esc(glMark(g))}</td><td>${g.odd?`<b style="color:#c0392b">${esc(g.note)}</b>`:esc(g.note)}</td></tr>`).join("")}<tr><td colspan="3"><b>Итого</b></td><td class="n"><b>${tq}</b></td><td class="n"><b>${ta.toFixed(2)}</b></td><td></td><td></td></tr></table></body></html>`}
 const CRC32=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return b=>{let c=~0;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return(~c)>>>0}})();
 function zipStore(files,type){const te=new TextEncoder(),parts=[],cd=[];let off=0;for(const[name,str]of files){const nb=te.encode(name),d=te.encode(str),crc=CRC32(d),h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nb.length,true);parts.push(new Uint8Array(h.buffer),nb,d);
@@ -1065,7 +1104,7 @@ $("dvSave").onclick=()=>{if(dvCur)giveFile(fname(`${DOCS[dvCur][0]} ${META.no||"
 $("dvClose").onclick=()=>{dvCur=null;$("docView").hidden=true;$("dvFrame").srcdoc=""};
 const gzS=async h=>{try{const b=new Uint8Array(await new Response(new Blob([h]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return"z:"+btoa(s)}catch(e){return h}};
 const gunS=async s=>{if(!s||s.slice(0,2)!="z:")return s;try{const b=Uint8Array.from(atob(s.slice(2)),c=>c.charCodeAt(0));return await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).text()}catch(e){return"<p>Не удалось открыть документ</p>"}};
-async function arcAdd(ks){const m=$("arcMsg");if(order.some(w=>build(w).P.blocked)){m.textContent="Уточните ширину активной створки до выпуска документов.";return}if(!DEAL||!order.length){m.textContent="Сначала добавьте изделия в заказ.";return}clearTimeout(dealT);saveDeal();const at=Date.now(),docs=[...(DEAL.docs||[])];
+async function arcAdd(ks){const m=$("arcMsg");if(order.some(w=>build(w).P.blocked)){m.textContent="Проверьте параметры двери до выпуска документов.";return}if(!DEAL||!order.length){m.textContent="Сначала добавьте изделия в заказ.";return}clearTimeout(dealT);saveDeal();const at=Date.now(),docs=[...(DEAL.docs||[])];
  for(const [i,k] of ks.entries())docs.unshift({id:rid(),k,t:DOCS[k][0]==="Цех"?"Задание в цех":DOCS[k][0]==="Установщику"?"Наряд установщику":DOCS[k][0],at:at-i,html:await gzS(DOCS[k][1]())});DEAL={...DEAL,docs};saveDeal();renderArc();
  m.textContent=ks.length>1?`Сохранено документов: ${ks.length}.`:`Документ сохранён в заказ.`}
 $("dvArc").onclick=()=>{if(dvCur){arcAdd([dvCur]);$("docMsg").textContent="Документ сохранён в «Документы заказа»."}else $("docMsg").textContent="Это уже сохранённый документ."};
@@ -1148,10 +1187,10 @@ function applyPrice(rows){let ac=-1,nc=-1,pc=-1,cc=-1;
  return`Готово: цен изменено ${up}, без изменений ${same}, новых артикулов ${add}, строк без цены ${np}.`}
 $("rzFile").onchange=async e=>{const f=e.target.files[0],m=$("rzMsg");if(!f)return;m.textContent="Читаю файл…";
  try{const res=applyPrice(await readXlsx(f));RZD.src=f.name.slice(0,120);$("rzFind").value="";renderDev();devChanged();m.textContent=res}catch(err){m.textContent="Не получилось прочитать файл: "+(err&&err.message||"неизвестная ошибка")}e.target.value=""};
-$("bkSave").onclick=()=>{saveDeal();dlFile(`okna-kopiya-${new Date().toISOString().slice(0,10)}.json`,new Blob([JSON.stringify({app:"okna",ver:APP_VER,at:Date.now(),frameRevision:4,cfg,reze:RZD,catalog:library.snapshot(),meta:META,order,deals:DEALS},null,1)],{type:"application/json"}),$("svcMsg"));};
+$("bkSave").onclick=()=>{saveDeal();dlFile(`okna-kopiya-${new Date().toISOString().slice(0,10)}.json`,new Blob([JSON.stringify({app:"okna",ver:APP_VER,at:Date.now(),frameRevision:5,cfg,reze:RZD,catalog:library.snapshot(),meta:META,order,deals:DEALS},null,1)],{type:"application/json"}),$("svcMsg"));};
 $("bkLoad").onchange=async e=>{const f=e.target.files[0],m=$("svcMsg");if(!f)return;try{const o=JSON.parse(await f.text());if(!o||o.app!="okna")throw 0;
   if(o.cfg&&o.frameRevision==null)migrateRLineFace(o.cfg);
-  if(o.cfg&&(o.frameRevision??0)<4)migrateSashSettings(o.cfg);
+  if(o.cfg&&(o.frameRevision??0)<4)migrateSashSettings(o.cfg);if(o.cfg&&(o.frameRevision??0)<5)migrateDoor44(o.cfg);
   library.restore(o.catalog);if(o.reze)RZD=rzFix(o.reze);if(o.cfg)for(const k in DEF)if(o.cfg[k])for(const p in DEF[k]){if(p=="name")continue;const v=Number(o.cfg[k][p]);if(!isNaN(v))cfg[k][p]=v}
   let na=0;if(Array.isArray(o.deals)){const have=new Set(DEALS.map(d=>d.id));o.deals.forEach(d=>{if(d&&d.id&&!have.has(d.id)){have.add(d.id);DEALS.push(d);dbPut(d);na++}});persist()}
   saveCfg();saveRZ();renderSet();renderDev();update();renderOrder();renderDeals();m.textContent=`Настройки, цены и фурнитура восстановлены из копии.${na?" Добавлено заказов: "+na+".":""}`}catch(err){m.textContent="Это не резервная копия этой программы."}e.target.value=""};
@@ -1172,7 +1211,7 @@ const DEV_LOCK={s:"a69969dafa9eb5aa413ea06ea55ad5c3",h:"c552e0c9c37808783ce03e8c
    (mode=="act"?inp("pw1","Ключ входа"):mode=="enter"?inp("pw1","Пароль"):mode=="new"?inp("pw1","Новый пароль, не короче 4 знаков")+inp("pw2","Повторите пароль"):inp("pw0","Текущий пароль")+inp("pw1","Новый пароль, не короче 4 знаков")+inp("pw2","Повторите новый пароль"))+
    `<p id="lockMsg" role="alert"></p><button class="btn" type="submit">${mode=="act"?"Войти":mode=="enter"?"Войти":"Сохранить пароль"}</button>`+
    (mode=="change"?`<button class="lnk" type="button" id="pwCancel">Отмена</button>`:mode=="enter"?`<button class="lnk" type="button" id="pwForgot">Забыли пароль?</button>`:"");
-  F.dataset.mode=mode;setTimeout(()=>{const f=F.querySelector("input");if(f)f.focus()},50);
+  F.dataset.mode=mode;F.querySelector("input")?.focus();
   const c=$("pwCancel");if(c)c.onclick=unlock;
   const fg=$("pwForgot");if(fg)fg.onclick=()=>sure(fg,"Сбросить пароль и удалить все данные на этом устройстве? Нажмите ещё раз",()=>{["okna-pass","okna-cfg","okna-sys","okna-order2","okna-meta","okna-reze","okna-deals","okna-cur"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});ss(0);location.reload()})}
  F.addEventListener("submit",async e=>{e.preventDefault();const m=$("lockMsg"),mode=F.dataset.mode,v=id=>($(id)||{}).value||"",P=getP();
